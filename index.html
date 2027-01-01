@@ -16,83 +16,157 @@
 <link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Anek; src: url(anek.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
-:root { color-scheme: light dark; --gold: #FFB81C; --ink: #1D1606; --desk: #F7F2E8; --paper: #fff; --text: #1D1606; --soft: #5E5440; --line: #E6DDC9; --cover: #FFB81C; --on-cover: #1D1606; --mark: #1D1606 }
-@media (prefers-color-scheme: dark) { :root { --desk: #15110A; --paper: #221D14; --text: #F6EEDC; --soft: #BDB199; --line: #3A3224; --cover: #0D0A05; --on-cover: #F6EEDC; --mark: #FFB81C } }
+:root { color-scheme: light dark; --gold: #FFB81C; --glow: #FFCE5E; --ink: #1D1606; --desk: #F7F2E8; --paper: #fff; --text: #1D1606; --soft: #5E5440; --line: #E6DDC9; --cover: #FFB81C; --on-cover: #1D1606; --mark: #1D1606; --get: #0B6B3A; --owe: #B3261E; --spring: cubic-bezier(.3, 1.5, .5, 1) }
+@media (prefers-color-scheme: dark) { :root { --glow: #2A2110; --desk: #15110A; --paper: #221D14; --text: #F6EEDC; --soft: #BDB199; --line: #3A3224; --cover: #0D0A05; --on-cover: #F6EEDC; --mark: #FFB81C; --get: #6FD3A0; --owe: #FF9B8F } }
 * { box-sizing: border-box; margin: 0 }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
-body { font: 400 1.125rem/1.55 Anek, system-ui, sans-serif; background: var(--desk); color: var(--text) }
+body { font: 400 1.125rem/1.55 Anek, system-ui, sans-serif; background: var(--desk); color: var(--text); overflow-x: clip }
 .wrap { width: min(1080px, 100% - 40px); margin-inline: auto }
-h1, h2, h3 { line-height: 1.1; text-wrap: balance }
-h1 { font-size: clamp(2.5rem, 6.2vw, 4.25rem); font-weight: 800; letter-spacing: -.02em }
-h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -.015em }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance }
+h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 800; letter-spacing: -.02em }
+h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; letter-spacing: -.015em }
 h3 { font-size: 1.2rem; font-weight: 700 }
 p { text-wrap: pretty }
-img { display: block; max-width: 100%; height: auto }
-a { color: inherit }
-:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; border-radius: 8px }
+img, svg { display: block; max-width: 100% }
+img { height: auto }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; border-radius: 12px }
 
-header { background: var(--cover); color: var(--on-cover); border-radius: 0 0 32px 32px; overflow: hidden }
-.bar { display: flex; align-items: center; gap: 12px; padding-block: 20px; font-weight: 800; font-size: 1.35rem }
-.bar img { width: 44px; border-radius: 12px }
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-block: 32px 0 }
-.hero p { font-size: 1.3rem; margin-top: 20px; max-width: 30ch }
-.go { display: inline-block; margin-top: 32px; padding: 15px 28px; border-radius: 16px; background: var(--mark); color: var(--cover); font-weight: 700; text-decoration: none }
-.hero .when { font-size: 1.05rem; margin-top: 18px; max-width: none }
-.hero > div:first-child { padding-bottom: 48px }
-.hero .phone { margin: 0 auto -150px; position: relative; z-index: 1 }
-.stitch { position: relative; border-top: 2px dashed var(--on-cover); opacity: .55; margin: 0 24px 14px }
+/* The cover, and the book that takes in every expense. */
+header { background: var(--cover); color: var(--on-cover); border-radius: 0 0 36px 36px; overflow: hidden; position: relative }
+.bar { padding-block: 22px 0; font-weight: 800; font-size: 1.4rem }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-block: 20px 56px }
+.hero p { font-size: 1.3rem; margin-top: 20px; max-width: 31ch }
+.go { display: inline-block; margin-top: 30px; padding: 15px 28px; border-radius: 16px; background: var(--mark); color: var(--cover); font-weight: 700; text-decoration: none; transition: transform .25s var(--spring) }
+.go:hover { transform: translateY(-3px) } .go:active { transform: scale(.95) }
+.hero .when { font-size: 1.05rem; margin-top: 16px; max-width: none }
+.stage { position: relative; height: 480px }
+.stage::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 400px; max-width: 100%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--glow) }
+.total { position: absolute; z-index: 3; top: 0; left: 50%; translate: -50% 0; min-width: 232px; padding: 12px 24px 8px; border-radius: 20px; background: #1D1606; color: #F6EEDC; text-align: center; font-size: 1.05rem; line-height: 1.3 }
+.total b { display: block; font-size: 2.5rem; line-height: 1.1; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums }
+@media (prefers-color-scheme: dark) { .total { background: #221D14 } }
+.book { position: absolute; z-index: 2; left: 50%; bottom: 20px; width: 270px; margin-left: -135px; padding: 0; transform-origin: 50% 90% }
+.book svg { width: 100%; overflow: visible }
+.book:hover svg { transform: rotate(-2deg) } .book svg { transition: transform .4s var(--spring) }
+.look { transition: transform .12s linear }
+.lid { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1) } 97% { transform: scaleY(.08) } }
+.slip { position: absolute; z-index: 4; left: 50%; top: 58%; display: flex; gap: 14px; padding: 9px 16px; border-radius: 12px; background: #fff; color: #1D1606; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 20px rgb(29 22 6 / .2); pointer-events: none }
+.slip b { font-weight: 800 } .slip.in b { color: #0B6B3A }
+.hint { position: absolute; z-index: 3; bottom: -36px; left: 50%; translate: -50% 0; font-size: 1rem; white-space: nowrap; opacity: 0; transition: opacity .5s }
+.hint.on { opacity: 1 }
+.stitch { height: 2px; margin: 0 24px 14px; background: repeating-linear-gradient(90deg, var(--on-cover) 0 9px, transparent 9px 16px); opacity: .55; transform-origin: left }
 
 .phone { width: min(300px, 78vw); border: 8px solid #1D1606; border-radius: 36px; overflow: hidden; background: #F7F2E8; box-shadow: 0 18px 40px rgb(29 22 6 / .18) }
 @media (prefers-color-scheme: dark) { .phone { border-color: #3A3224; box-shadow: none } }
 
-section { padding-block: clamp(56px, 9vw, 104px) }
-.part { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 88px); align-items: center }
-.part + .part { margin-top: clamp(64px, 10vw, 120px) }
-.part .phone { margin-inline: auto }
-.part.turned .phone { order: -1 }
-ul { list-style: none; padding: 0; margin-top: 24px; background: var(--paper); border-radius: 22px; padding-inline: 22px }
-li { padding-block: 16px }
-li + li { border-top: 1px solid var(--line) }
-li p { color: var(--soft); margin-top: 3px; font-size: 1.05rem }
+section { padding-block: clamp(64px, 10vw, 120px) }
+.part { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 88px); align-items: center }
+.part + .part { margin-top: clamp(80px, 12vw, 150px) }
+.part > .phone, .part > .demo { margin-inline: auto }
+.part.turned > :last-child { order: -1 }
+ul { list-style: none; padding: 0; margin-top: 26px }
+li { position: relative; padding: 14px 0 14px 46px }
+li::before { content: ""; position: absolute; left: 0; top: 15px; width: 28px; height: 28px; border-radius: 9px; background: var(--gold) }
+li svg { position: absolute; left: 5px; top: 20px; width: 18px; height: 18px; fill: none; stroke: #1D1606; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 }
+li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 
-.safe { background: #1D1606; color: #F6EEDC; border-radius: 32px }
-.safe .wrap > p { color: #D8CCB2; margin-top: 16px; max-width: 56ch; font-size: 1.2rem }
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 44px }
+/* Split a bill. */
+.demo { width: min(400px, 100%) }
+.bill { position: relative; z-index: 2; background: var(--gold); color: #1D1606; padding: 22px 24px 30px; border-radius: 22px 22px 0 0; text-align: center; --z: 12px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z)) no-repeat }
+.bill b { display: block; font-size: 3rem; line-height: 1.1; font-weight: 800 }
+.count { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; font-weight: 700 }
+.count button { width: 48px; height: 48px; border-radius: 16px; background: #1D1606; color: var(--gold); font-size: 1.6rem; line-height: 1; font-weight: 700; transition: transform .2s var(--spring) }
+.count button:active { transform: scale(.86) } .count button:disabled { opacity: .35; cursor: default }
+.count output { min-width: 6.2em }
+.shares { display: grid; gap: 8px; margin-top: 12px; min-height: 400px; align-content: start }
+.share { display: flex; align-items: center; gap: 14px; padding: 9px 20px 9px 12px; border-radius: 16px; background: var(--paper); font-weight: 600 }
+.share i { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; color: #fff }
+.share b { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums }
+
+/* Hide the amounts. */
+.safe { background: #1D1606; color: #F6EEDC; border-radius: 36px }
+.safe .top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 88px); align-items: center }
+.safe .top p { color: #D8CCB2; margin-top: 16px; font-size: 1.25rem }
+.eye { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 13px 24px 13px 18px; border-radius: 16px; background: var(--gold); color: #1D1606; font-weight: 700; transition: transform .25s var(--spring) }
+.eye:active { transform: scale(.94) }
+.safe :focus-visible { outline-color: #F6EEDC }
+.eye svg { width: 28px; height: 28px; fill: none; stroke: #1D1606; stroke-width: 2; stroke-linecap: round }
+.eye .open { transform-origin: 12px 12px; transition: transform .3s } .eye .shut { opacity: 0; transition: opacity .15s .12s }
+.eye[aria-pressed=true] .open { transform: scaleY(0) } .eye[aria-pressed=true] .shut { opacity: 1 }
+.ledger { background: #2B2312; border-radius: 24px; padding: 10px 24px }
+.ledger div { display: flex; justify-content: space-between; padding-block: 15px; font-size: 1.2rem }
+.ledger div + div { border-top: 2px dashed #4A3D20 }
+.ledger b { font-weight: 800; font-variant-numeric: tabular-nums }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(48px, 7vw, 80px) }
 .facts div { border-top: 2px dashed var(--gold); padding-top: 18px }
 .facts p { color: #D8CCB2; margin-top: 6px; font-size: 1.05rem }
 
 .ask { max-width: 720px }
-details { background: var(--paper); border-radius: 18px; margin-top: 12px }
-summary { cursor: pointer; padding: 18px 22px; font-weight: 700 }
+details { background: var(--paper); border-radius: 18px; margin-top: 12px; interpolate-size: allow-keywords }
+summary { cursor: pointer; padding: 18px 22px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: 1.5rem; line-height: 1.1; transition: transform .3s var(--spring) }
+details[open] summary::after { transform: rotate(45deg) }
+details::details-content { block-size: 0; overflow: clip; transition: block-size .3s ease, content-visibility .3s allow-discrete }
+details[open]::details-content { block-size: auto }
 details p { padding: 0 22px 20px; color: var(--soft) }
 .ask h2 { margin-bottom: 24px }
 footer { color: var(--soft); padding-bottom: 40px; font-size: 1rem }
 
+/* Movement only where it is wanted. Without it, or without scripts, everything is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .up { opacity: 0; transform: translateY(34px) }
+  .js .up.seen { opacity: 1; transform: none; transition: opacity .5s calc(var(--n, 0) * 90ms), transform .7s calc(var(--n, 0) * 90ms) var(--spring) }
+  .js li svg { stroke-dashoffset: 24 } .js li.seen svg { stroke-dashoffset: 0; transition: stroke-dashoffset .4s calc(var(--n, 0) * 90ms + .3s) }
+  .js .facts div { border-image: none }
+  .js h1 span { display: inline-block; animation: rise .7s calc(var(--n) * 70ms) var(--spring) both }
+  @keyframes rise { from { opacity: 0; transform: translateY(.6em) rotate(4deg) } }
+  .stitch { animation: sew 1.4s .3s ease-out both }
+  @keyframes sew { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+  @supports (animation-timeline: view()) {
+    .part > .phone { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 55% }
+    .part.turned > .phone { animation-name: tilt-left }
+    @keyframes tilt { from { transform: translateY(90px) rotate(13deg) scale(.88) } }
+    @keyframes tilt-left { from { transform: translateY(90px) rotate(-13deg) scale(.88) } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .lid { animation: none } *, ::before, ::after { transition: none !important } }
+
 @media (max-width: 760px) {
-  .hero, .part { grid-template-columns: 1fr }
-  .hero { gap: 40px; padding-top: 12px }
-  .hero > div:first-child { padding-bottom: 0 }
-  .hero p { max-width: none }
-  .hero .phone { margin-bottom: -190px }
-  .part.turned .phone { order: 0 }
+  .hero, .part, .safe .top { grid-template-columns: 1fr }
+  .hero { padding-top: 8px } .hero p { max-width: none }
+  .stage { height: 430px } .stage::before { width: 340px } .book { width: 230px; margin-left: -115px }
+  .part.turned > :last-child { order: 0 }
   .facts { grid-template-columns: 1fr 1fr; gap: 28px 22px }
 }
 @media (max-width: 420px) { .facts { grid-template-columns: 1fr } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="bar"><img src="icon.png" alt="" width="44" height="44">Pennypage</div>
+    <div class="bar">Pennypage</div>
     <div class="hero">
       <div>
-        <h1>Your money, and the bills you share</h1>
+        <h1><span style="--n:0">Your</span> <span style="--n:1">money,</span> <span style="--n:2">and</span> <span style="--n:3">the</span> <span style="--n:4">bills</span> <span style="--n:5">you</span> <span style="--n:6">share</span></h1>
         <p>Note what you spend, see what’s left, and split bills with friends. All in one small book on your phone.</p>
         <a class="go" href="#what">See what it does</a>
         <p class="when">Free for Android. A beta is coming to Google Play.</p>
       </div>
-      <div class="phone"><img src="1-home.webp" width="720" height="1280" alt="Pennypage’s Home page: what is left this month, the last 7 days of spending and the latest entries."></div>
+      <div class="stage">
+        <div class="total">Left in January<b id="left">₹43,610</b></div>
+        <button class="book" aria-label="Add another expense to the book"><svg viewBox="0 0 200 222" aria-hidden="true">
+          <path d="M124 172v42l13-11 13 11v-42z" fill="#fff" stroke="#1D1606" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M150 12h18a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18z" fill="#FFF8E6" stroke="#1D1606" stroke-width="10"/>
+          <path d="M34 12h124v162H34a24 24 0 0 1-24-24V36a24 24 0 0 1 24-24z" fill="#FFB81C" stroke="#1D1606" stroke-width="10"/>
+          <path d="M37 34v118" stroke="#1D1606" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 19"/>
+          <g class="look"><g class="lid"><ellipse cx="76" cy="82" rx="10" ry="13" fill="#1D1606"/><ellipse cx="124" cy="82" rx="10" ry="13" fill="#1D1606"/></g></g>
+          <path class="mouth" d="M78 112q22 24 44 0" fill="#1D1606" fill-opacity="0" stroke="#1D1606" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></button>
+        <div class="hint" aria-hidden="true">Tap the book to add one</div>
+      </div>
     </div>
   </div>
   <div class="stitch"></div>
@@ -103,52 +177,65 @@ footer { color: var(--soft); padding-bottom: 40px; font-size: 1rem }
   <div class="wrap">
     <div class="part">
       <div>
-        <h2>See where it went</h2>
+        <h2 class="up">See where it went</h2>
         <ul>
-          <li><h3>Note it in seconds</h3><p>Type the amount and save. Add a category if you like.</p></li>
-          <li><h3>Know what’s left</h3><p>Add your income and set a budget, for the month or for a category.</p></li>
-          <li><h3>Compare months</h3><p>Each month has a report that shows what changed.</p></li>
-          <li><h3>Let rent and salary repeat</h3><p>They come up when they’re due, and you confirm them.</p></li>
+          <li class="up" style="--n:0"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Note it in seconds</h3><p>Type the amount and save. Add a category if you like.</p></li>
+          <li class="up" style="--n:1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Know what’s left</h3><p>Add your income and set a budget, for the month or for a category.</p></li>
+          <li class="up" style="--n:2"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Compare months</h3><p>Each month has a report that shows what changed.</p></li>
+          <li class="up" style="--n:3"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Let rent and salary repeat</h3><p>They come up when they’re due, and you confirm them.</p></li>
         </ul>
       </div>
-      <div class="phone"><img loading="lazy" src="2-spending.webp" width="720" height="1280" alt="Spending for the month, by category."></div>
+      <div class="phone"><img src="2-spending.webp" width="720" height="1280" alt="Spending for the month, by category."></div>
     </div>
 
     <div class="part turned">
       <div>
-        <h2>Split without the sums</h2>
+        <h2 class="up">Split without the sums</h2>
         <ul>
-          <li><h3>With a group or one person</h3><p>Equally, by exact amounts or by shares.</p></li>
-          <li><h3>With people you don’t know</h3><p>Just say how many. Mark who has paid you back later.</p></li>
-          <li><h3>Your friends don’t need the app</h3><p>It’s your own record of who owes what.</p></li>
+          <li class="up" style="--n:0"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>With a group or one person</h3><p>Equally, by exact amounts or by shares.</p></li>
+          <li class="up" style="--n:1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>With people you don’t know</h3><p>Just say how many. Mark who has paid you back later.</p></li>
+          <li class="up" style="--n:2"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Your friends don’t need the app</h3><p>It’s your own record of who owes what.</p></li>
         </ul>
       </div>
-      <div class="phone"><img loading="lazy" src="3-split.webp" width="720" height="1280" alt="Splitting ₹1,500 with a group called Goa trip."></div>
+      <div class="demo">
+        <div class="bill">Dinner at the beach<b>₹1,500</b>
+          <div class="count"><button id="fewer" aria-label="One person fewer">−</button><output id="people" aria-live="polite">3 people</output><button id="more" aria-label="One person more">+</button></div>
+        </div>
+        <div class="shares" id="shares"></div>
+      </div>
     </div>
 
     <div class="part">
       <div>
-        <h2>One balance for each person</h2>
+        <h2 class="up">One balance for each person</h2>
         <ul>
-          <li><h3>Who owes whom, at a glance</h3><p>Groups and loans add up to a single number.</p></li>
-          <li><h3>Remind them kindly</h3><p>Send a clear picture of what it’s for, in the app you choose.</p></li>
-          <li><h3>Pay in your own UPI app</h3><p>Pennypage copies the UPI ID. It never makes the payment.</p></li>
+          <li class="up" style="--n:0"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Who owes whom, at a glance</h3><p>Groups and loans add up to a single number.</p></li>
+          <li class="up" style="--n:1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Remind them kindly</h3><p>Send a clear picture of what it’s for, in the app you choose.</p></li>
+          <li class="up" style="--n:2"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Pay in your own UPI app</h3><p>Pennypage copies the UPI ID. It never makes the payment.</p></li>
         </ul>
       </div>
-      <div class="phone"><img loading="lazy" src="4-people.webp" width="720" height="1280" alt="A list of people with what each one owes or is owed."></div>
+      <div class="phone"><img src="4-people.webp" width="720" height="1280" alt="A list of people with what each one owes or is owed."></div>
     </div>
   </div>
 </section>
 
 <section class="safe">
   <div class="wrap">
-    <h2>What you write stays with you</h2>
-    <p>The beta has no permission to use the internet, so it can’t send your records anywhere.</p>
+    <div class="top">
+      <div>
+        <h2 class="up">Nobody needs to see your salary</h2>
+        <p class="up">Privacy mode hides your income and balances with one tap, for when someone is beside you.</p>
+        <button class="eye" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="open"><path d="M3 12C5.3 7.7 8.5 5.8 12 5.8S18.7 7.7 21 12c-2.3 4.300-5.500 6.200-9 6.200S5.300 16.300 3 12z"/><circle cx="12" cy="12" r="2.900" fill="#1D1606"/></g><path class="shut" d="M3 9.500C5.300 13.300 8.500 15 12 15s6.700-1.700 9-5.500M12 15v3.300M6.800 13.500l-1.700 2.700M17.200 13.500l1.700 2.700"/></svg><span>Hide amounts</span></button>
+      </div>
+      <div class="ledger" id="ledger">
+        <div>Salary <b>+₹45,000</b></div><div>Left in January <b>₹43,610</b></div><div>Asha owes you <b>₹1,100</b></div><div>You owe Meera <b>₹450</b></div>
+      </div>
+    </div>
     <div class="facts">
-      <div><h3>No account</h3><p>Open it and start writing. There are no ads.</p></div>
-      <div><h3>Encrypted</h3><p>Records are locked with a key held by your phone.</p></div>
-      <div><h3>App lock</h3><p>Use your fingerprint, face or PIN.</p></div>
-      <div><h3>Your own backup</h3><p>Save a file that only your passphrase opens.</p></div>
+      <div class="up" style="--n:0"><h3>No internet</h3><p>The beta has no permission to use it, so it can’t send your records anywhere.</p></div>
+      <div class="up" style="--n:1"><h3>Encrypted</h3><p>Records are locked with a key held by your phone.</p></div>
+      <div class="up" style="--n:2"><h3>App lock</h3><p>Use your fingerprint, face or PIN. No account, and no ads.</p></div>
+      <div class="up" style="--n:3"><h3>Your own backup</h3><p>Save a file that only your passphrase opens.</p></div>
     </div>
   </div>
 </section>
@@ -165,5 +252,99 @@ footer { color: var(--soft); padding-bottom: 40px; font-size: 1rem }
 </main>
 
 <footer><div class="wrap">Pennypage. Names and amounts in the pictures are made up.</div></footer>
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)")
+const $ = (q) => document.querySelector(q)
+const rupees = (n) => "₹" + Math.round(n).toLocaleString("en-IN")
+const spring = "cubic-bezier(.3, 1.5, .5, 1)"
+
+// Things appear as they are reached, once.
+const seen = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target) } }), { rootMargin: "0px 0px -8% 0px" })
+document.querySelectorAll(".up").forEach((e) => seen.observe(e))
+const whenSeen = (e, run) => new IntersectionObserver((all, o) => { if (all.some((x) => x.isIntersecting)) { o.disconnect(); run() } }, { threshold: 0.5 }).observe(e)
+
+// The book takes in the month, one slip after another.
+const stage = $(".stage"), book = $(".book"), mouth = $(".mouth"), left = $("#left"), SMILE = mouth.getAttribute("d")
+const month = [["Salary", 45000], ["Vegetables", -640], ["Auto to work", -120], ["Movie night", -450], ["Lunch", -180]]
+const extra = [["Chai", -20], ["Metro", -40], ["Notebook", -90], ["Samosas", -60], ["Gift from Dadi", 500], ["Haircut", -200]]
+let total = 43610, shown = total, counting, given = 0
+function count(to) {
+  total = to; cancelAnimationFrame(counting)
+  if (still.matches) { shown = to; left.textContent = rupees(to); return }
+  const from = shown, start = performance.now()
+  const step = (now) => { const t = Math.min(1, (now - start) / 500), e = 1 - (1 - t) ** 3; shown = from + (to - from) * e; left.textContent = rupees(shown); if (t < 1) counting = requestAnimationFrame(step) }
+  counting = requestAnimationFrame(step)
+}
+async function feed([name, amount], side) {
+  if (still.matches) return count(total + amount)
+  const slip = document.createElement("div")
+  slip.className = "slip" + (amount > 0 ? " in" : ""); slip.ariaHidden = "true"
+  slip.append(name, Object.assign(document.createElement("b"), { textContent: (amount > 0 ? "+" : "−") + rupees(Math.abs(amount)) }))
+  stage.append(slip)
+  const far = Math.min(190, stage.clientWidth / 2 - 40) * side
+  const at = (x, y, turn, size) => `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${turn}deg) scale(${size})`
+  mouth.setAttribute("d", "M84 106q16 -6 32 0q6 22 -16 24q-22 -2 -16 -24"); mouth.setAttribute("fill-opacity", "1")
+  await slip.animate([
+    { transform: at(far, -210, side * 14, 0.6), opacity: 0, easing: "cubic-bezier(.2,.8,.4,1)" },
+    { transform: at(far * 0.85, -120, side * 7, 1), opacity: 1, offset: 0.38, easing: "cubic-bezier(.3,0,.6,1)" },
+    { transform: at(far * 0.8, -112, side * 5, 1), opacity: 1, offset: 0.6, easing: "cubic-bezier(.6,0,.9,.6)" },
+    { transform: at(0, 10, 0, 0.12), opacity: 1 },
+  ], { duration: 1050, fill: "forwards" }).finished
+  slip.remove(); mouth.setAttribute("d", SMILE); mouth.setAttribute("fill-opacity", "0")
+  count(total + amount)
+  book.animate([{ transform: "none" }, { transform: "scale(1.1,.9)" }, { transform: "scale(.95,1.06)" }, { transform: "none" }], { duration: 420, easing: "ease-out" })
+}
+let busy = Promise.resolve(), waiting = 0
+const queue = (one, side) => { waiting++; busy = busy.then(() => feed(one, side)).finally(() => waiting--); return busy }
+if (!still.matches) {
+  total = shown = 0; left.textContent = rupees(0)
+  whenSeen(stage, () => { month.forEach((one, i) => queue(one, i % 2 ? -1 : 1)); busy.then(() => $(".hint").classList.add("on")) })
+} else $(".hint").classList.add("on")
+book.addEventListener("click", () => { if ($(".hint").classList.contains("on") && waiting < 4) queue(extra[given % extra.length], given++ % 2 ? 1 : -1) })
+
+// Its eyes follow the pointer.
+addEventListener("pointermove", (e) => {
+  if (still.matches || e.pointerType === "touch") return
+  const box = book.getBoundingClientRect(), x = e.clientX - box.x - box.width / 2, y = e.clientY - box.y - box.height * 0.4, far = Math.hypot(x, y) || 1, go = Math.min(8, far / 30)
+  $(".look").style.transform = `translate(${x / far * go}px, ${y / far * go}px)`
+}, { passive: true })
+
+// One bill, torn into as many parts as there are people.
+const names = [["You", "#1D1606"], ["Asha", "#00798C"], ["Vikram", "#486370"], ["Meera", "#A8328E"], ["Rohan", "#3E6AE1"], ["Zoya", "#B5480B"]]
+const shares = $("#shares"); let people = 0
+function split(n, moves) {
+  const before = people; people = n
+  $("#people").textContent = n + " people"; $("#fewer").disabled = n === 2; $("#more").disabled = n === names.length
+  while (shares.children.length > n) shares.lastChild.remove()
+  while (shares.children.length < n) {
+    const [name, color] = names[shares.children.length], row = document.createElement("div"), dot = document.createElement("i")
+    row.className = "share"; dot.textContent = name[0]; dot.style.background = name === "You" ? "#6B5A2E" : color
+    row.append(dot, name, document.createElement("b")); shares.append(row)
+  }
+  ;[...shares.children].forEach((row, i) => {
+    const sum = row.lastChild; sum.textContent = rupees(1500 / n)
+    if (!moves || still.matches) return
+    if (i >= before) row.animate([{ transform: `translateY(${-70 - i * 60}px) rotate(${i % 2 ? 7 : -7}deg) scale(.7)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 560, delay: before ? 0 : i * 110, easing: spring, fill: "backwards" })
+    else sum.animate([{ transform: "scale(1.35)" }, { transform: "none" }], { duration: 380, easing: spring })
+  })
+}
+split(3); $("#fewer").onclick = () => split(people - 1, true); $("#more").onclick = () => split(people + 1, true)
+if (!still.matches) { shares.style.visibility = "hidden"; whenSeen($(".bill"), () => { shares.style.visibility = ""; people = 0; split(3, true) }) }
+
+// The eye hides and shows the amounts, as it does in the app.
+const eye = $(".eye"), sums = [...document.querySelectorAll("#ledger b")].map((e) => [e, e.textContent]); let touched = false
+function hide(on) {
+  eye.setAttribute("aria-pressed", on); eye.lastElementChild.textContent = on ? "Show amounts" : "Hide amounts"
+  sums.forEach(([e, text], i) => {
+    const set = () => { e.textContent = on ? text.replace(/[\d,]+/, "•••") : text }
+    if (still.matches) return set()
+    e.animate([{ transform: "none", filter: "blur(0)", opacity: 1 }, { transform: "translateY(-6px)", filter: "blur(7px)", opacity: 0 }], { duration: 160, delay: i * 60, fill: "backwards" }).finished.then(() => {
+      set(); e.animate([{ transform: "translateY(8px)", filter: "blur(7px)", opacity: 0 }, { transform: "none", filter: "blur(0)", opacity: 1 }], { duration: 260, easing: "ease-out" })
+    })
+  })
+}
+eye.onclick = () => { touched = true; hide(eye.getAttribute("aria-pressed") !== "true") }
+whenSeen($("#ledger"), () => setTimeout(() => { if (!touched) hide(true) }, 1100))
+</script>
 </body>
 </html>
