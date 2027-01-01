@@ -140,6 +140,18 @@ html:not(.js) .spans { display: none }
 .cut { display: flex; gap: 2px; height: 22px; margin-top: 14px; border-radius: 7px; overflow: hidden } .cut i { background: var(--k); flex: var(--w) 1 0; transition: flex .45s ease }
 .parts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: .98rem; color: var(--soft); min-height: 5.2em; align-content: start } .parts .key { white-space: nowrap }
 
+/* The evening notification, on a phone whose day goes by. */
+.night { text-align: center } .night > p { margin-top: 20px; font-weight: 700 }
+.lock { position: relative; isolation: isolate; width: min(300px, 100%); height: 400px; margin-inline: auto; border: 8px solid #1D1606; border-radius: 36px; overflow: hidden; background: linear-gradient(160deg, #1B2048, #3A2A5E); color: #fff; padding: 44px 10px 0 }
+@media (prefers-color-scheme: dark) { .lock { border-color: #4A3F28 } }
+.lock::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, #1D5FA8, #2F7FB5); opacity: var(--light, 0) }
+.hour b { display: block; font-size: 4.4rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums }
+.ping { display: grid; grid-template-columns: 44px 1fr; gap: 12px; margin-top: 38px; padding: 14px; border-radius: 20px; background: var(--paper); color: var(--text); text-align: left; line-height: 1.3 }
+.ping img { border-radius: 12px } .ping small, .ping strong, .ping span { display: block } .ping small, .ping span { color: var(--soft); font-size: .92rem } .ping strong { font-weight: 800; font-variant-numeric: tabular-nums }
+.buys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px }
+.buys button { min-height: 46px; padding: 8px 16px; border-radius: 14px; background: var(--paper); font-weight: 700; transition: background .2s, transform .25s var(--spring) } .buys button:active { transform: scale(.94) } .buys [aria-pressed=true] { background: var(--gold); color: #1D1607; box-shadow: inset 0 0 0 2px #1D1607 }
+html:not(.js) :is(.buys, #bought) { display: none }
+
 /* Split a bill. */
 .demo { width: min(400px, 100%) }
 .bill { position: relative; z-index: 2; background: var(--gold); color: #1D1606; padding: 22px 24px 30px; border-radius: 22px 22px 0 0; text-align: center; --z: 12px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z)) no-repeat }
@@ -364,6 +376,25 @@ footer p { opacity: .8 }
         <div class="sheet"><div class="keys"><span class="key" style="--k:var(--in)">Income</span><span class="key" style="--k:var(--out)">Spending</span></div>
           <div class="chart"><div class="rule" style="--y:1"><span>₹60k</span></div><div class="rule" style="--y:.5"><span>₹30k</span></div><div class="rule" style="--y:0"><span>₹0</span></div><div class="steps6" role="group" aria-label="Income and spending, with made-up amounts"><button aria-pressed="false" aria-label="July 2026, earned ₹45,000, spent ₹31,200"><i style="--v:0.750"></i><i style="--v:0.520"></i><small>Jul</small></button><button aria-pressed="false" aria-label="August 2026, earned ₹45,000, spent ₹34,800"><i style="--v:0.750"></i><i style="--v:0.580"></i><small>Aug</small></button><button aria-pressed="false" aria-label="September 2026, earned ₹53,000, spent ₹29,600"><i style="--v:0.883"></i><i style="--v:0.493"></i><small>Sep</small></button><button aria-pressed="false" aria-label="October 2026, earned ₹45,000, spent ₹47,500"><i style="--v:0.750"></i><i style="--v:0.792"></i><small>Oct</small></button><button aria-pressed="false" aria-label="November 2026, earned ₹45,000, spent ₹33,400"><i style="--v:0.750"></i><i style="--v:0.557"></i><small>Nov</small></button><button aria-pressed="true" aria-label="December 2026, earned ₹50,000, spent ₹38,000"><i style="--v:0.833"></i><i style="--v:0.633"></i><small>Dec</small></button></div></div></div>
         <div class="sheet told" aria-live="polite"><h3>December 2026</h3><div class="row"><span class="key" style="--k:var(--in)">Earned</span><b>₹50,000</b></div><div class="row"><span class="key" style="--k:var(--out)">Spent</span><b>₹38,000</b></div><div class="row"><span class="key">Left</span><b>₹12,000</b></div><div class="cut" aria-hidden="true"><i style="--k:#0B9E4F;--w:12000"></i><i style="--k:#4B9B1F;--w:6600"></i><i style="--k:#E0286B;--w:7100"></i><i style="--k:#7B50E0;--w:9300"></i><i style="--k:#0093A8;--w:3000"></i></div><div class="parts"><span class="key" style="--k:#0B9E4F">Bills ₹12,000</span><span class="key" style="--k:#7B50E0">Travel ₹9,300</span><span class="key" style="--k:#E0286B">Food ₹7,100</span><span class="key" style="--k:#4B9B1F">Groceries ₹6,600</span><span class="key" style="--k:#0093A8">Shopping ₹3,000</span></div></div>
+      </div>
+    </div>
+
+    <div class="part" id="evening">
+      <div>
+        <h2 class="up">Each evening, your day in one line</h2>
+        <p class="up" style="margin-top:16px;color:var(--soft)">Soon after 9, a quiet notification tells you what you spent that day.</p>
+        <ul>
+          <li class="up" style="--n:0"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Catch what you forgot</h3><p>If the total looks wrong, tap it and see the day’s spending.</p></li>
+          <li class="up" style="--n:1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Only if you want it</h3><p>It’s off until you turn it on in the app’s settings.</p></li>
+          <li class="up" style="--n:2"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Private when you need it</h3><p>With privacy mode or app lock on, it leaves the amount out.</p></li>
+        </ul>
+      </div>
+      <div class="demo night">
+        <div class="lock"><div class="hour" aria-hidden="true"><b id="hour">9:04</b><span id="half">in the evening</span></div>
+          <div class="ping" role="status"><img src="icon.png" width="44" height="44" alt=""><div><small>Pennypage</small><strong>You spent ₹320 today</strong><span>3 expenses, mostly on Food &amp; Drinks.</span></div></div>
+        </div>
+        <p id="bought">What did you buy today?</p>
+        <div class="buys" role="group" aria-labelledby="bought"><button aria-pressed="true" data-cost="20" data-kind="Food &amp; Drinks" data-at="8.5">Tea ₹20</button><button aria-pressed="true" data-cost="120" data-kind="Travel" data-at="9.5">Auto ₹120</button><button aria-pressed="true" data-cost="180" data-kind="Food &amp; Drinks" data-at="13">Lunch ₹180</button><button aria-pressed="false" data-cost="450" data-kind="Entertainment">Movie ₹450</button></div>
       </div>
     </div>
 
@@ -791,6 +822,41 @@ if (!still.matches) { shares.style.visibility = "hidden"; whenSeen($(".bill"), (
     listen(); choose(list.length - 1); grow()
   } })
   listen(); if (!still.matches) whenSeen(row, grow)
+}
+
+// The evening. The day goes by once, and then what was bought can be changed.
+{
+  const box = $(".night"), lock = box.querySelector(".lock"), ping = box.querySelector(".ping"), buys = [...box.querySelectorAll(".buys button")]
+  let passing = 0
+  const press = (b, on) => b.setAttribute("aria-pressed", on)
+  const clock = (h) => { const all = Math.floor(h * 60), at = Math.floor(all / 60); $("#hour").textContent = `${at % 12 || 12}:${String(all % 60).padStart(2, "0")}`; $("#half").textContent = "in the " + (at < 12 ? "morning" : at < 17 ? "afternoon" : "evening"); lock.style.setProperty("--light", Math.max(0, Math.min(1, (19 - h) / 3))) }
+  function tell() {
+    const mine = buys.filter((b) => b.getAttribute("aria-pressed") === "true"), kinds = {}; let sum = 0
+    for (const b of mine) { sum += +b.dataset.cost; kinds[b.dataset.kind] = (kinds[b.dataset.kind] || 0) + +b.dataset.cost }
+    const most = Object.keys(kinds).sort((a, b) => kinds[b] - kinds[a])[0], one = mine.length === 1
+    ping.querySelector("strong").textContent = sum ? `You spent ${rupees(sum)} today` : "No spending noted today"
+    ping.querySelector("span").textContent = sum ? `${one ? "1 expense" : mine.length + " expenses"}, ${one ? "" : "mostly "}on ${most}.` : "Tap if something is missing."
+  }
+  const arrive = () => { ping.style.visibility = ""; if (!still.matches) ping.animate([{ transform: "translateY(-150px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 560, easing: "cubic-bezier(.2,1.2,.4,1)" }) }
+  const end = () => { cancelAnimationFrame(passing); passing = 0; clock(21.07); buys.forEach((b) => b.dataset.at && press(b, true)); tell(); arrive() }
+  buys.forEach((b) => { b.onclick = () => {
+    if (passing) end()
+    press(b, b.getAttribute("aria-pressed") !== "true"); tell()
+    if (!still.matches) ping.animate([{ transform: "none" }, { transform: "scale(1.04)" }, { transform: "none" }], { duration: 260, easing: "ease-out" })
+  } })
+  if (!still.matches) {
+    ping.style.visibility = "hidden"; clock(8); buys.forEach((b) => press(b, false))
+    whenSeen(lock, () => {
+      if (ping.style.visibility !== "hidden") return
+      let began
+      const step = (now) => {
+        began ??= now; const h = 8 + 13.07 * Math.min(1, (now - began) / 3200)
+        if (h >= 21.07) return end()
+        clock(h); buys.forEach((b) => b.dataset.at && press(b, h >= +b.dataset.at)); passing = requestAnimationFrame(step)
+      }
+      passing = requestAnimationFrame(step)
+    })
+  }
 }
 
 // The eye hides and shows the amounts, as it does in the app.
