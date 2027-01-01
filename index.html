@@ -119,6 +119,27 @@ li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 .sum { position: relative; margin-inline: auto }
 .bit { position: absolute; z-index: 2; padding: 10px 16px; border-radius: 14px; background: var(--paper); font-weight: 700; white-space: nowrap; box-shadow: 0 8px 22px rgb(29 22 6 / .2); opacity: 0 } .bit b { margin-left: 8px; font-weight: 800; color: var(--get) } .bit.minus b { color: var(--owe) }
 
+/* Trends: income beside spending, and the one that is tapped up close. */
+:root { --in: #12935A; --out: #3B62E8 } :root[data-look=neon] { --in: #2FAE74; --out: #6C8CFF }
+@media (prefers-color-scheme: dark) { :root { --in: #2FAE74; --out: #6C8CFF } }
+.trend { display: grid; gap: 12px } .trend .sheet { background: var(--paper); border-radius: 24px; padding: 18px 20px }
+.spans { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); border-radius: 16px; padding: 4px }
+.spans button { min-height: 44px; border-radius: 12px; font-weight: 700; transition: background .2s, transform .25s var(--spring) } .spans button:active { transform: scale(.95) } .spans [aria-pressed=true] { background: var(--gold); color: #1D1607; box-shadow: inset 0 0 0 2px #1D1607 }
+html:not(.js) .spans { display: none }
+.key { display: inline-flex; align-items: center; gap: 8px } .key::before { content: ""; width: 13px; height: 13px; border-radius: 4px; background: var(--k, transparent) }
+.keys { display: flex; gap: 20px; font-size: 1rem }
+.chart { position: relative; margin-top: 14px; padding-left: 46px; --tall: 190px }
+.chart .rule { position: absolute; left: 0; right: 0; top: calc(10px + var(--tall) * (1 - var(--y))); border-top: 2px dashed var(--line); margin-left: 46px } .chart .rule:nth-child(3) { border-top-style: solid }
+.chart .rule span { position: absolute; left: -46px; top: -.72em; font-size: .92rem; line-height: 1.3; color: var(--soft); font-variant-numeric: tabular-nums }
+.steps6 { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr) }
+.steps6 button { padding: 10px 0 7px; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: var(--tall) auto; column-gap: 2px; align-items: end; line-height: 1.3; transition: background .2s }
+.steps6 button:hover, .steps6 [aria-pressed=true] { background: color-mix(in srgb, var(--text), transparent 90%) }
+.steps6 i { width: min(15px, 86%); height: calc(var(--tall) * var(--v)); min-height: 3px; border-radius: 5px 5px 0 0; background: var(--in); justify-self: end; transform-origin: bottom } .steps6 i + i { background: var(--out); justify-self: start } .steps6 i.none { min-height: 0 }
+.steps6 small { grid-column: 1 / 3; margin-top: 7px; font-size: clamp(.8rem, 2.6vw, .95rem); color: var(--soft); white-space: nowrap } .steps6 [aria-pressed=true] small { color: var(--text); font-weight: 700 }
+.told h3 { margin-bottom: 6px } .told .row { display: flex; justify-content: space-between; padding-block: 4px } .told b { font-weight: 800; font-variant-numeric: tabular-nums }
+.cut { display: flex; gap: 2px; height: 22px; margin-top: 14px; border-radius: 7px; overflow: hidden } .cut i { background: var(--k); flex: var(--w) 1 0; transition: flex .45s ease }
+.parts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: .98rem; color: var(--soft); min-height: 5.2em; align-content: start } .parts .key { white-space: nowrap }
+
 /* Split a bill. */
 .demo { width: min(400px, 100%) }
 .bill { position: relative; z-index: 2; background: var(--gold); color: #1D1606; padding: 22px 24px 30px; border-radius: 22px 22px 0 0; text-align: center; --z: 12px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z)) no-repeat }
@@ -249,6 +270,8 @@ footer p { opacity: .8 }
 @media (max-height: 520px) { .scene { padding-block: 20px 12px } .lines h2 { font-size: 1.7rem } .tally { margin-top: 8px; font-size: 1rem } .tally span { padding: 4px 12px } .heap { margin-top: 10px } .note { padding: 5px 10px; font-size: .9rem } .bars i { height: calc((100% - 72px) * var(--h)); margin-block: 4px } .bars b { font-size: 1.1rem } .bars small { font-size: .9rem } }
 @media (max-width: 350px) { .trio { column-gap: 12px } .mini .bar { padding-inline: 9px; font-size: .84rem } .mini .bar strong { font-size: 1.05rem } .mini ul { padding-inline: 9px; font-size: .86rem } footer { padding-inline: 16px } }
 @media (max-width: 420px) { .facts { grid-template-columns: 1fr } }
+/* A week's day and month stand on two lines where there is little room. */
+@media (max-width: 420px) { .steps6 small { white-space: normal; line-height: 1.15 } }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -324,6 +347,24 @@ footer p { opacity: .8 }
         </ul>
       </div>
       <div class="phone"><img src="2-spending.webp" width="720" height="1280" alt="Spending for the month, by category."></div>
+    </div>
+
+    <div class="part turned" id="trends">
+      <div>
+        <h2 class="up">Watch it over time</h2>
+        <p class="up" style="margin-top:16px;color:var(--soft)">Green is what came in. Blue is what went out. Tap one to see it up close.</p>
+        <ul>
+          <li class="up" style="--n:0"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>By week, month or year</h3><p>See which ones cost more, and where the money went.</p></li>
+          <li class="up" style="--n:1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Know what’s usual for you</h3><p>The app works out what you spend in a usual month.</p></li>
+          <li class="up" style="--n:2"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Your income stays private</h3><p>In privacy mode the green bars are hidden too.</p></li>
+        </ul>
+      </div>
+      <div class="demo trend">
+        <div class="spans" role="group" aria-label="Show by"><button data-span="weeks" aria-pressed="false">Weeks</button><button data-span="months" aria-pressed="true">Months</button><button data-span="years" aria-pressed="false">Years</button></div>
+        <div class="sheet"><div class="keys"><span class="key" style="--k:var(--in)">Income</span><span class="key" style="--k:var(--out)">Spending</span></div>
+          <div class="chart"><div class="rule" style="--y:1"><span>₹60k</span></div><div class="rule" style="--y:.5"><span>₹30k</span></div><div class="rule" style="--y:0"><span>₹0</span></div><div class="steps6" role="group" aria-label="Income and spending, with made-up amounts"><button aria-pressed="false" aria-label="July 2026, earned ₹45,000, spent ₹31,200"><i style="--v:0.750"></i><i style="--v:0.520"></i><small>Jul</small></button><button aria-pressed="false" aria-label="August 2026, earned ₹45,000, spent ₹34,800"><i style="--v:0.750"></i><i style="--v:0.580"></i><small>Aug</small></button><button aria-pressed="false" aria-label="September 2026, earned ₹53,000, spent ₹29,600"><i style="--v:0.883"></i><i style="--v:0.493"></i><small>Sep</small></button><button aria-pressed="false" aria-label="October 2026, earned ₹45,000, spent ₹47,500"><i style="--v:0.750"></i><i style="--v:0.792"></i><small>Oct</small></button><button aria-pressed="false" aria-label="November 2026, earned ₹45,000, spent ₹33,400"><i style="--v:0.750"></i><i style="--v:0.557"></i><small>Nov</small></button><button aria-pressed="true" aria-label="December 2026, earned ₹50,000, spent ₹38,000"><i style="--v:0.833"></i><i style="--v:0.633"></i><small>Dec</small></button></div></div></div>
+        <div class="sheet told" aria-live="polite"><h3>December 2026</h3><div class="row"><span class="key" style="--k:var(--in)">Earned</span><b>₹50,000</b></div><div class="row"><span class="key" style="--k:var(--out)">Spent</span><b>₹38,000</b></div><div class="row"><span class="key">Left</span><b>₹12,000</b></div><div class="cut" aria-hidden="true"><i style="--k:#0B9E4F;--w:12000"></i><i style="--k:#4B9B1F;--w:6600"></i><i style="--k:#E0286B;--w:7100"></i><i style="--k:#7B50E0;--w:9300"></i><i style="--k:#0093A8;--w:3000"></i></div><div class="parts"><span class="key" style="--k:#0B9E4F">Bills ₹12,000</span><span class="key" style="--k:#7B50E0">Travel ₹9,300</span><span class="key" style="--k:#E0286B">Food ₹7,100</span><span class="key" style="--k:#4B9B1F">Groceries ₹6,600</span><span class="key" style="--k:#0093A8">Shopping ₹3,000</span></div></div>
+      </div>
     </div>
 
   </div>
@@ -718,6 +759,39 @@ function split(n, moves) {
 const more = () => { const rip = !still.matches; split(people + 1, true); if (rip) { $(".bill").animate([{ transform: "none" }, { transform: "rotate(-2.5deg) translateY(-6px)" }, { transform: "rotate(2deg)" }, { transform: "none" }], { duration: 340 }); coins($(".bill").parentElement.firstElementChild.querySelector(".count"), 5) } }
 split(3); $("#fewer").onclick = () => split(people - 1, true); $("#more").onclick = more
 if (!still.matches) { shares.style.visibility = "hidden"; whenSeen($(".bill"), () => { shares.style.visibility = ""; people = 0; split(3, true) }) }
+
+// Trends. The months are in the page already; the rest is drawn the same way.
+{
+  const box = $(".trend"), row = box.querySelector(".steps6"), told = box.querySelector(".told"), rules = box.querySelectorAll(".rule span"), cut = box.querySelector(".cut")
+  const kinds = [["Bills","#0B9E4F"],["Groceries","#4B9B1F"],["Food","#E0286B"],["Travel","#7B50E0"],["Shopping","#0093A8"]]
+  const all = { weeks: [60000, [["16 Nov","16 to 22 November",0,[0,1500,1400,1700,600]],["23 Nov","23 to 29 November",0,[0,1600,1300,1400,500]],["30 Nov","30 November to 6 December",50000,[12000,1700,1500,1400,600]],["7 Dec","7 to 13 December",0,[0,1600,1800,1500,500]],["14 Dec","14 to 20 December",0,[0,1500,1700,900,800]],["21 Dec","21 to 27 December",0,[0,1400,1600,3300,1000]]]], months: [60000, [["Jul","July 2026",45000,[12000,6200,5400,4100,3500]],["Aug","August 2026",45000,[12000,5800,6900,2600,7500]],["Sep","September 2026",53000,[12000,6400,4800,3200,3200]],["Oct","October 2026",45000,[12000,7300,8200,5500,14500]],["Nov","November 2026",45000,[12000,6000,5600,7400,2400]],["Dec","December 2026",50000,[12000,6600,7100,9300,3000]]]], years: [600000, [["2024","2024",480000,[132000,74000,71000,52000,63000]],["2025","2025",516000,[138000,76000,82000,58000,67000]],["2026","2026",553000,[144000,75000,76000,61000,62000]]]] }
+  const add = (list) => list.reduce((a, b) => a + b, 0), short = (n) => "₹" + (n >= 1e5 ? n / 1e5 + "L" : n >= 1e3 ? n / 1e3 + "k" : n)
+  let steps = all.months[1]
+  const grow = () => still.matches || row.querySelectorAll("i").forEach((bar, i) => bar.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 620, delay: (i >> 1) * 70 + (i % 2) * 50, easing: "cubic-bezier(.2,1.25,.4,1)", fill: "backwards" }))
+  function choose(at) {
+    const [, name, earned, parts] = steps[at], spent = add(parts), [title, ...rows] = [told.querySelector("h3"), ...told.querySelectorAll(".row")]
+    ;[...row.children].forEach((b, i) => b.setAttribute("aria-pressed", i === at))
+    title.textContent = name; rows[0].lastChild.textContent = rupees(earned); rows[1].lastChild.textContent = rupees(spent)
+    rows[2].style.visibility = earned ? "" : "hidden"; rows[2].firstChild.textContent = earned >= spent ? "Left" : "Overspent"; rows[2].lastChild.textContent = rupees(Math.abs(earned - spent))
+    ;[...cut.children].forEach((piece, i) => { piece.style.setProperty("--w", parts[i]); piece.style.marginRight = parts[i] ? "" : "-2px" })
+    told.querySelector(".parts").replaceChildren(...kinds.map((k, i) => [k, parts[i]]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).map(([[kind, color], n]) => {
+      const e = Object.assign(document.createElement("span"), { className: "key", textContent: `${kind} ${rupees(n)}` }); e.style.setProperty("--k", color); return e
+    }))
+  }
+  const listen = () => [...row.children].forEach((b, i) => { b.onclick = () => choose(i) })
+  box.querySelectorAll("[data-span]").forEach((tab) => { tab.onclick = () => {
+    const [top, list] = all[tab.dataset.span]; steps = list
+    box.querySelectorAll("[data-span]").forEach((t) => t.setAttribute("aria-pressed", t === tab))
+    ;[top, top / 2, 0].forEach((n, i) => { rules[i].textContent = short(n) })
+    row.replaceChildren(...list.map(([label, name, earned, parts]) => {
+      const b = document.createElement("button"), spent = add(parts); b.setAttribute("aria-label", `${name}, earned ${rupees(earned)}, spent ${rupees(spent)}`)
+      for (const n of [earned, spent]) { const bar = document.createElement("i"); bar.style.setProperty("--v", n / top); bar.classList.toggle("none", !n); b.append(bar) }
+      b.append(Object.assign(document.createElement("small"), { textContent: label })); return b
+    }))
+    listen(); choose(list.length - 1); grow()
+  } })
+  listen(); if (!still.matches) whenSeen(row, grow)
+}
 
 // The eye hides and shows the amounts, as it does in the app.
 const eye = $(".eye"), sums = [...document.querySelectorAll("#ledger b")].map((e) => [e, e.textContent]); let touched = false
