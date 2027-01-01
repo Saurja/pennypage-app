@@ -139,15 +139,10 @@ li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 .push:active { transform: translateY(6px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c), #000 38%) } .push.bad { --c: #FF9C8C }
 .feel .off { font-size: 1rem }
 .over { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; display: grid; place-items: center; color: #1D1607 }
-.red { position: absolute; inset: 0; background: radial-gradient(closest-corner, transparent 40%, rgb(216 31 31 / .6)) }
-.cash { position: absolute; top: 24%; width: 290px; height: 128px; display: grid; place-items: center; border: 3px solid #1D1607; border-radius: 16px; background: #B3EBCD; outline: 2px solid rgb(29 22 7 / .4); outline-offset: -13px; font-size: 2.7rem; font-weight: 800; color: #B3201A; text-shadow: 0 0 3px #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff }
-.cash.l { clip-path: polygon(0 0, 52% 0, 49% 14%, 52% 28%, 48% 42%, 52% 57%, 48% 71%, 51% 86%, 49% 100%, 0 100%) } .cash.r { clip-path: polygon(100% 0, 52% 0, 49% 14%, 52% 28%, 48% 42%, 52% 57%, 48% 71%, 51% 86%, 49% 100%, 100% 100%) }
-.says { position: absolute; top: calc(24% + 150px); display: flex; align-items: center; gap: 14px; padding: 12px 26px 12px 16px; border: 3px solid #1D1607; border-radius: 24px; background: #fff; text-align: left; line-height: 1.25; rotate: 2deg } .says svg { width: 92px } .says b { display: block; font-size: 1.5rem; font-weight: 800 }
-.rays { position: absolute; inset: 0; background: color-mix(in srgb, var(--desk), transparent 14%) } .rays::before { content: ""; position: absolute; left: 50%; top: 50%; width: 200vmax; aspect-ratio: 1; margin: -100vmax; background: repeating-conic-gradient(color-mix(in srgb, var(--gold), transparent 55%) 0 15deg, transparent 15deg 30deg); animation: spin 26s linear infinite; mask: radial-gradient(#000 8%, transparent 62%) } @keyframes spin { to { rotate: 1turn } }
-.big { position: relative; text-align: center; color: var(--text) } .big svg { width: min(250px, 58vw); margin: 4px auto }
-.big .shout { display: flex; justify-content: center; font-size: clamp(3.2rem, 15vw, 6.5rem); font-weight: 800; line-height: 1 } .shout span { color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 12px #1D1607 } .shout span:nth-child(even) { color: var(--spark) }
-.big .sum-up { font-size: clamp(2.8rem, 12vw, 5rem); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; paint-order: stroke fill; -webkit-text-stroke: 12px var(--desk) }
-.fleck { position: absolute; left: 0; top: 0; width: 14px; height: 7px; border-radius: 4px } .fleck.coin { width: 34px; height: 34px; margin: 0; border-radius: 50%; left: 0; top: 0 } .fleck.cashlet { width: 54px; height: 28px; border: 2.5px solid #1D1607; background: #8ADFB2 radial-gradient(circle, transparent 5px, #1D1607 5px 6.5px, transparent 7px) }
+.over canvas { position: absolute; inset: 0; width: 100%; height: 100% } .over svg { position: absolute; left: 0; top: 0; visibility: hidden }
+.penny[data-mood=party] :is(.calm, .up-arms) { display: inline !important }
+.purse { width: min(340px, 100%); margin: 0 auto 26px; padding: 16px 22px 14px; border-radius: 24px; background: linear-gradient(135deg, var(--cover), var(--cover-end)); color: var(--on-cover); text-align: left; font-weight: 600 }
+.purse b { display: block; width: max-content; font-size: 40px; line-height: 46px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--mark) }
 
 /* Themes: the whole page changes with the one chosen. */
 .looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; max-width: 460px }
@@ -294,9 +289,10 @@ footer p { opacity: .8 }
 <section class="feel" id="feel">
   <div class="wrap">
     <h2 class="up">Spending stings. Income is a wow.</h2>
-    <p class="up">Paying with a tap is so easy that you hardly notice it. So Penny, the little book, feels it for you. Try it.</p>
+    <p class="up">Paying with a tap is so easy that you hardly notice it. So a red pen strikes out what you had, harder when you spend more. A salary fills the whole screen. Try it.</p>
     <button class="pal" id="penny" aria-label="Penny, Pennypage’s mascot"><svg class="penny" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="95.5" rx="23" ry="2.5" fill="#1D1607" opacity=".16"/><path d="M41 80L40 91M61 80L62 91" stroke="#1D1607" stroke-width="7.4"/><path d="M41 80L40 91M61 80L62 91" class="s" stroke-width="3.4"/><ellipse cx="38.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><ellipse cx="63.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><g class="down"><path d="M22 58L12 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="12" cy="68" r="6.2" fill="#1D1607"/><path d="M22 58L12 68" class="s" stroke-width="3.6"/><circle cx="12" cy="68" r="4.1" class="hand"/><path d="M83 58L92 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="92" cy="68" r="6.2" fill="#1D1607"/><path d="M83 58L92 68" class="s" stroke-width="3.6"/><circle cx="92" cy="68" r="4.1" class="hand"/></g><g class="up-arms"><path d="M22 58L9 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="9" cy="33" r="6.2" fill="#1D1607"/><path d="M22 58L9 33" class="s" stroke-width="3.6"/><circle cx="9" cy="33" r="4.1" class="hand"/><path d="M83 58L94 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="94" cy="33" r="6.2" fill="#1D1607"/><path d="M83 58L94 33" class="s" stroke-width="3.6"/><circle cx="94" cy="33" r="4.1" class="hand"/></g><path class="quiff" d="M46 24C44 8 56 3 70 7L65.5 11.500L70 17C60 13 56 16 57 24z" stroke="#1D1607" stroke-width="3.2"/><rect x="28.5" y="23" width="58" height="61" rx="17" class="shade" stroke="#1D1607" stroke-width="3"/><rect x="25.2" y="21.6" width="58" height="61" rx="17" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.4"/><rect x="20" y="20" width="58" height="61" rx="17" class="front"/><path d="M28.5 22.300v56.400a17 17 0 0 1-8.5-14.700v-27a17 17 0 0 1 8.5-14.700z" fill="#1D1607" opacity=".2"/><ellipse cx="48" cy="27.5" rx="12" ry="3" fill="#fff" opacity=".55"/><path d="M24.6 34v35" stroke="#FFF8E8" stroke-width="2.2" stroke-dasharray="4 6.5"/><rect x="20" y="20" width="58" height="61" rx="17" stroke="#1D1607" stroke-width="3.6"/><g class="cheek"><ellipse cx="36.5" cy="58.2" rx="4.4" ry="2.7"/><ellipse cx="69.5" cy="58.2" rx="4.4" ry="2.7"/></g><g class="calm"><g class="look"><g class="lid"><ellipse cx="43" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="63" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="41.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="61.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="44.8" cy="50" rx="1" ry="1" fill="#fff"/><ellipse cx="64.8" cy="50" rx="1" ry="1" fill="#fff"/></g></g><path class="mouth" d="M48.5 57.500q4.5 6.5 9 0" stroke="#1D1607" stroke-width="3.6" fill="#1D1607" fill-opacity="0"/></g><g class="wow"><path d="M43.0 37.5L45.6 42.9L51.6 43.7L47.3 47.9L48.3 53.8L43.0 51.0L37.7 53.8L38.7 47.9L34.4 43.7L40.4 42.9zM63.0 37.5L65.6 42.9L71.6 43.7L67.3 47.9L68.3 53.8L63.0 51.0L57.7 53.8L58.7 47.9L54.4 43.7L60.4 42.9z" fill="#FFC93C" stroke="#1D1607" stroke-width="2.4"/><path d="M45 57h16a8 11 0 0 1-16 0z" fill="#1D1607" stroke="#1D1607" stroke-width="2.4"/><ellipse class="tongue" cx="53" cy="65" rx="4.5" ry="2.6"/></g><g class="hurt"><path d="M39 42.500L47 47L39 51.500M67 42.500L59 47L67 51.500M45 62Q47.7 57 50.3 60.500Q53 64 55.7 60.500Q58.3 57 61 62" stroke="#1D1607" stroke-width="3.6"/><path class="tear" d="M71 50C76 55.5 73.6 59 71 59C68.4 59 66 55.5 71 50z" fill="#6CCBFF" stroke="#1D1607" stroke-width="1.5"/><g transform="rotate(-32 68 30)"><rect x="59.5" y="26.5" width="17" height="7" rx="3.5" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.7"/><ellipse cx="66.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/><ellipse cx="69.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/></g><path d="M21 62L37 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="37" cy="74" r="6.2" fill="#1D1607"/><path d="M21 62L37 74" class="s" stroke-width="3.6"/><circle cx="37" cy="74" r="4.1" class="hand"/><path d="M79 62L66 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="66" cy="74" r="6.2" fill="#1D1607"/><path d="M79 62L66 74" class="s" stroke-width="3.6"/><circle cx="66" cy="74" r="4.1" class="hand"/></g></svg></button>
-    <div class="pair"><button class="push bad" id="ouch">Spend ₹840</button><button class="push" id="yay">Get your salary</button></div>
+    <div class="purse">Left this month<b id="purse">₹24,600</b></div>
+    <div class="pair"><button class="push bad" data-buys="Tea" data-for="20" data-force="0">Buy tea, ₹20</button><button class="push bad" data-buys="Shoes" data-for="4200" data-force="0.8">Buy shoes, ₹4,200</button><button class="push" id="yay">Get your salary</button></div>
     <p class="off">Too much? Turn it down in the app’s settings.</p>
     <div id="heard" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
   </div>
@@ -483,52 +479,116 @@ if (!still.matches) {
 } else $(".hint").classList.add("on")
 book.addEventListener("click", () => { jump($(".bob svg")); if ($(".hint").classList.contains("on") && waiting < 4) queue(extra[given % extra.length], given++ % 2 ? 1 : -1) })
 
-// The sting and the wow. Any touch ends them.
-const own = $("#penny .penny"); let over, turn = 0
-const made = (kind, text = "") => Object.assign(document.createElement("div"), { className: kind, textContent: text })
-function show(time, heard, ...parts) {
-  over?.remove(); const mine = over = made("over"); mine.ariaHidden = "true"; mine.append(...parts); document.body.append(mine); $("#heard").textContent = heard
-  setTimeout(() => still.matches ? mine.remove() : mine.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).finished.then(() => mine.remove()), time)
-  return mine
+// The sting and the wow, drawn as in the app. Any touch ends them.
+const own = $("#penny .penny"), purse = $("#purse"); let over, has = 24600
+const signed = (n) => (n < 0 ? "−" : "") + rupees(Math.abs(n))
+const part = (t, from, lasts) => Math.min(1, Math.max(0, (t - from) / lasts)), settling = (p) => 1 - (1 - p) ** 5, sweep = (p) => p < 0.5 ? 16 * p ** 5 : 1 - (2 - 2 * p) ** 5 / 2
+const springing = (t) => t <= 0 ? 1 : Math.exp(-9 * t) * Math.cos(15 * t)
+function play(lasts, rest, heard, draw, penny) {
+  over?.remove()
+  const mine = over = Object.assign(document.createElement("div"), { className: "over", ariaHidden: "true" }), canvas = document.createElement("canvas"), c = canvas.getContext("2d")
+  mine.append(canvas); if (penny) mine.append(penny); document.body.append(mine); $("#heard").textContent = heard
+  const css = getComputedStyle(document.documentElement), ink = (name) => css.getPropertyValue("--" + name).trim()
+  const write = (text, x, y, size, color, alpha = 1, weight = 800) => { c.font = `${weight} ${size}px Anek, sans-serif`; c.globalAlpha = alpha; c.fillStyle = color; c.fillText(text, x, y); c.globalAlpha = 1; return c.measureText(text).width }
+  const wide = (text, size, weight = 800) => { c.font = `${weight} ${size}px Anek, sans-serif`; return c.measureText(text).width }
+  const frame = (t) => {
+    const W = mine.clientWidth, H = mine.clientHeight, sharp = Math.min(2, devicePixelRatio || 1)
+    if (canvas.width !== Math.round(W * sharp) || canvas.height !== Math.round(H * sharp)) { canvas.width = Math.round(W * sharp); canvas.height = Math.round(H * sharp) }
+    c.setTransform(sharp, 0, 0, sharp, 0, 0); c.clearRect(0, 0, W, H); draw({ c, W, H, t, ink, write, wide, edge: Math.max(20, W * 0.09), small: Math.min(30, Math.max(19, W * 0.022)) })
+  }
+  if (still.matches) { frame(rest); setTimeout(() => mine.remove(), 1600); return }
+  let began
+  const step = (now) => { began ??= now; if (!mine.isConnected) return; if (now - began >= lasts) return mine.remove(); frame(now - began); requestAnimationFrame(step) }
+  frame(0); requestAnimationFrame(step)
 }
 addEventListener("pointerdown", () => over?.remove())
-const copy = (mood) => { const one = own.cloneNode(true); one.dataset.mood = mood; return one }
-function flecks(where, n, kind, go) {
-  for (let i = 0; i < n; i++) {
-    const e = made("fleck " + kind, kind === "coin" ? "₹" : ""); if (!kind) e.style.background = ["#FFC22E", "#FF8A1F", "#FF4F8B", "#19B5D1", "#8B5CF6", "var(--gold)", "var(--spark)"][i % 7]
-    const { from, top, to, time, wait = 0 } = go(i), W = innerWidth, H = innerHeight, at = ([x, y], t) => `translate(${x * W}px, ${y * H}px) rotate(${t}deg)`, t = Math.random() * 500 - 250
-    where.append(e); e.animate([{ transform: at(from, 0), easing: "cubic-bezier(.1,.7,.5,1)" }, { transform: at(top, t), offset: 0.42, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: at(to, t * 2.4) }], { duration: time, delay: wait, fill: "both" })
+const fitting = ({ W, H, edge, wide }, text) => Math.min((W - 2 * edge) / wide(text, 1000) * 1000, H * 0.24, 190)
+
+// A line of a pen: it presses harder in the middle, is never quite straight, and ends in a flick.
+function penLine(back, level, slope) {
+  const from = back ? 1.03 : -0.03, to = back ? -0.02 - Math.random() * 0.03 : 1.02 + Math.random() * 0.03, bow = (Math.random() - 0.5) * 0.16, grain = Array.from({ length: 45 }, Math.random)
+  return (c, x, y, w, h, pen, drawn) => {
+    const last = Math.floor(44 * drawn), a = [], b = []; if (last < 1) return
+    const at = (i) => { const t = i / 44; return [x + (from + (to - from) * t) * w, y + (level + (back ? -slope : slope) * (0.5 - t) + bow * Math.sin(Math.PI * t)) * h] }
+    for (let i = 0; i <= last; i++) {
+      const t = i / 44, [px, py] = at(i), [ax, ay] = at(Math.max(0, i - 1)), [bx, by] = at(Math.min(44, i + 1)), far = Math.hypot(bx - ax, by - ay) || 1
+      const press = pen / 2 * (0.3 + 0.7 * Math.sin(Math.PI * (t * 0.86 + 0.08))) * (0.86 + 0.14 * grain[i]) * (t > 0.9 ? (1 - t) * 8 + 0.2 : 1), nx = -(by - ay) / far * press, ny = (bx - ax) / far * press
+      a.push([px + nx, py + ny]); b.unshift([px - nx, py - ny])
+    }
+    c.beginPath(); [...a, ...b].forEach((p) => c.lineTo(...p)); c.closePath(); c.fill()
   }
 }
-const any = (a, b) => a + Math.random() * (b - a)
-$("#ouch").onclick = () => {
-  const says = made("says"), words = made(""), line = [["Ouch!", "₹840 gone"], ["There it goes", "Bye bye, ₹840"], ["That stung", "₹840 less this month"]][turn++ % 3]
-  words.append(Object.assign(document.createElement("b"), { textContent: line[0] }), line[1]); says.append(copy("hurt"), words)
-  const l = made("cash l", "−₹840"), r = made("cash r", "−₹840"), red = made("red"), box = show(still.matches ? 1600 : 1900, line.join(". "), ...(still.matches ? [says] : [red, l, r, says]))
-  feels(own, "hurt", 2100); navigator.vibrate?.([40, 50, 90])
-  if (still.matches) return
-  const shake = [0, -14, 12, -9, 7, -4, 2, 0].map((x, i) => ({ transform: x ? `translate(${x}px, ${(i % 2 ? 4 : -4)}px) rotate(${x / 18}deg)` : "none" }))
-  $("main").animate(shake, 460)
-  red.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 0 }], { duration: 900, fill: "forwards" })
-  ;[[l, -1], [r, 1]].forEach(([e, way]) => e.animate([{ transform: "scale(1.9) rotate(-4deg)", opacity: 0, easing: "cubic-bezier(.3,1.6,.5,1)" }, { transform: "scale(1) rotate(-4deg)", opacity: 1, offset: 0.12 }, { transform: "scale(1) rotate(-4deg)", opacity: 1, offset: 0.24, easing: "cubic-bezier(.4,0,.9,.7)" }, { transform: `translate(${way * 190}px, 560px) rotate(${way * 60}deg)`, opacity: 0 }], { duration: 1800, fill: "forwards" }))
-  says.animate([{ transform: "scale(1.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, delay: 430, easing: spring, fill: "backwards" })
-  flecks(box, 14, "coin", () => { const x = any(0.44, 0.52); return { from: [x, 0.3], top: [x + any(-0.16, 0.16), any(0.12, 0.26)], to: [x + any(-0.35, 0.35), 1.1], time: 1100, wait: 430 } })
-  box.querySelectorAll(".fleck").forEach((e) => e.animate([{ opacity: 0 }, { opacity: 0 }], 430))
-}
+document.querySelectorAll("[data-buys]").forEach((button) => { button.onclick = () => {
+  const name = button.dataset.buys, paid = +button.dataset.for, force = +button.dataset.force, had = has; has -= paid
+  const n = 1 + Math.round(force * 4), FIRST = 380, EACH = 140, struck = FIRST + n * EACH, lasts = struck + 1350
+  const lines = Array.from({ length: n }, (_, i) => penLine(i % 2, 0.5 + (n > 1 ? (i / (n - 1) - 0.5) * 0.42 : 0), n > 2 ? 0.3 + Math.random() * 0.35 : 0.1 + Math.random() * 0.12))
+  purse.textContent = signed(has); feels(own, "hurt", lasts + 900); navigator.vibrate?.([0, FIRST, ...Array.from({ length: n }, () => [45, EACH - 45]).flat()])
+  play(lasts, struck + 800, `${name}, −${rupees(paid)}. Left this month: ${signed(has)}`, (s) => {
+    const { c, W, H, t, ink, write, wide, edge, small } = s
+    // Every line of the pen drags the page along with it.
+    let pull = 0; for (let i = 0; i < n; i++) { const since = (t - FIRST - i * EACH) / 1000; if (since > 0) pull += (i % 2 ? -1 : 1) * springing(since) * Math.sin(Math.min(1, since * 30) * Math.PI / 2) * (6 + 14 * force) }
+    c.translate(pull, -(part(t, lasts - 260, 260) ** 3) * H * 1.02)
+    c.fillStyle = ink("paper"); c.fillRect(-W, 0, 3 * W, H)
+    const big = fitting(s, signed(had)), base = H * 0.45, gap = Math.max(38, small * 1.9)
+    c.fillStyle = ink("line"); for (let y = (base + big * 0.09) % gap; y < H; y += gap) c.fillRect(-W, y, 3 * W, 1)
+    c.fillStyle = ink("owe"); c.globalAlpha = 0.35; c.fillRect(edge * 0.55, 0, 1.5, H); c.globalAlpha = 1
+    write("Left this month", edge, base - big * 0.92, small, ink("soft"), 1, 600)
+    const w = write(signed(had), edge, base, big, ink("text"), 1 - 0.55 * part(t, struck, 200))
+    c.fillStyle = ink("owe"); c.globalAlpha = 0.9
+    lines.forEach((line, i) => line(c, edge, base - big * 0.9, w, big * 1.1, big * (n > 2 ? 0.075 : 0.085), 1 - (1 - part(t, FIRST + i * EACH, EACH * 0.85)) ** 2)); c.globalAlpha = 1
+    // What is written after it comes from left to right, as by hand.
+    const written = (p, what) => { if (p <= 0) return; c.save(); c.beginPath(); c.rect(0, 0, W * p, H); c.clip(); what(); c.restore() }
+    const under = base + big * 0.3 + small * 1.25, size = Math.min(big, fitting(s, signed(has)))
+    written(part(t, struck + 90, 200), () => { const x = write("−" + rupees(paid), edge, under, small * 1.25, ink("owe")); write(name, edge + x + 14, under, small * 1.25, ink("text"), 1, 700) })
+    written(part(t, struck + 270, 260), () => write(signed(has), edge, under + small * 0.5 + size * 0.82, size, ink("text")))
+  })
+} })
+
 $("#yay").onclick = () => {
-  const big = made("big"), shout = made("shout"), sum = made("sum-up", "+₹45,000"), word = ["Wowwww!", "Ka-ching!", "Yesssss!"][turn++ % 3]
-  ;[...word].forEach((c) => shout.append(Object.assign(document.createElement("span"), { textContent: c })))
-  const penny = copy("wow"), box = show(still.matches ? 1600 : 3000, word + " Plus ₹45,000", made("rays"), big); big.append(shout, penny, sum)
-  feels(own, "wow", 3200); navigator.vibrate?.([20, 60, 20, 60, 20, 60, 60])
-  if (still.matches) return
-  box.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], 200)
-  ;[...shout.children].forEach((e, i) => { e.animate([{ transform: "scale(0) rotate(-30deg)" }, { transform: "none" }], { duration: 480, delay: 120 + i * 50, easing: spring, fill: "backwards" }); e.animate([{ translate: "0 0" }, { translate: "0 -14px" }, { translate: "0 0" }], { duration: 640, delay: 700 + i * 70, iterations: 3 }) })
-  penny.animate([{ transform: "translateY(80vh) scale(.8,1.3)" }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.2,1.4,.4,1)" }); penny.animate([{ translate: "0 0" }, { translate: "0 -26px" }, { translate: "0 0" }], { duration: 480, delay: 620, iterations: 5, easing: "ease-in-out" })
-  const began = performance.now(); (function up(now) { const t = Math.max(0, Math.min(1, (now - began - 200) / 1100)); sum.textContent = "+" + rupees(45000 * (1 - (1 - t) ** 3)); if (t < 1) requestAnimationFrame(up); else sum.animate([{ transform: "scale(1.3)" }, { transform: "none" }], { duration: 420, easing: spring }) })(began)
-  flecks(box, 26, "coin", () => { const x = any(-0.45, 0.45); return { from: [0.5, 1.08], top: [0.5 + x * 0.7, any(0.15, 0.6)], to: [0.5 + x * 1.3, 1.1], time: 1700, wait: any(0, 1100) } })
-  flecks(box, 12, "cashlet", () => { const x = any(0, 0.95); return { from: [x, -0.1], top: [x + any(-0.1, 0.1), 0.4], to: [x + any(-0.1, 0.1), 1.1], time: 2400, wait: any(0, 700) } })
-  flecks(box, 70, "", (i) => { const l = i % 2; return { from: [l ? -0.03 : 1.03, any(0.5, 0.8)], top: [l ? any(0.05, 0.6) : any(0.4, 0.95), any(0, 0.4)], to: [l ? any(0.1, 0.8) : any(0.2, 0.9), 1.1], time: any(1500, 2300), wait: i % 3 ? any(0, 200) : any(900, 1100) } })
-  big.style.zIndex = 2
+  const from = [...signed(has)].filter((d) => d >= "0" && d <= "9").map(Number); has += 45000
+  const words = [...signed(has)], n = words.filter((d) => d >= "0" && d <= "9").length, locks = Array.from({ length: n }, (_, i) => 920 + i * 130), last = locks[n - 1], back = last + 1000, BACK = 460, lasts = back + BACK + 300
+  // Each character has its own place, taken from the amount on the page, so that it lands exactly there.
+  purse.replaceChildren(...words.map((d) => Object.assign(document.createElement("span"), { textContent: d })))
+  const box = purse.getBoundingClientRect(), places = [...purse.children].map((e) => { const r = e.getBoundingClientRect(); return [(r.left - box.left) / 40, r.width / 40] }), span = box.width / 40
+  purse.textContent = signed(has)
+  const penny = own.cloneNode(true); delete penny.dataset.mood; penny.style.visibility = "visible"
+  feels(own, "party", lasts + 900); navigator.vibrate?.([0, 920, ...locks.slice(1).flatMap(() => [12, 118]), 70])
+  play(lasts, last + 700, `Salary, +₹45,000. Left this month: ${signed(has)}`, (s) => {
+    const { c, W, H, t, ink, write, edge, small } = s, card = purse.parentElement.getBoundingClientRect(), home = purse.getBoundingClientRect()
+    // Three sheets of colour pour out of the card one after another, and back into it in the same order.
+    const open = (at, late) => sweep(part(at, late, 480)) - sweep(part(at, back + 150 - late, BACK)), ends = 1 - part(t, lasts - 150, 150)
+    const edges = (at, late) => { const p = open(at, late), mix = (a, b) => a + (b - a) * p; return [mix(card.left, -W * 0.05), mix(card.top, -H * 0.08), mix(card.right, W * 1.05), mix(card.bottom, H * 1.08), p] }
+    for (const [color, late] of [["spark", 0], ["on-cover", 65], ["", 140]]) {
+      const [l, top, r, b, p] = edges(t, late); if (p <= 0.002 && (color || t < back)) continue
+      const before = edges(t - 12, late), after = edges(t + 12, late), lim = (v) => Math.max(-H * 0.16, Math.min(H * 0.16, v * 1.5)), up = lim(after[1] - before[1]), down = lim(after[3] - before[3])
+      const round = 24 * Math.max(0, 1 - Math.max(Math.abs(up), Math.abs(down)) / 36), m = (l + r) / 2
+      c.beginPath(); c.moveTo(l, top + round); c.quadraticCurveTo(l, top, l + round, top); c.quadraticCurveTo(m, top + up, r - round, top); c.quadraticCurveTo(r, top, r, top + round)
+      c.lineTo(r, b - round); c.quadraticCurveTo(r, b, r - round, b); c.quadraticCurveTo(m, b + down, l + round, b); c.quadraticCurveTo(l, b, l, b - round); c.closePath()
+      c.globalAlpha = color ? 1 : ends
+      if (color) c.fillStyle = ink(color); else { const g = c.createLinearGradient(l, top, r, b); g.addColorStop(0, ink("cover")); g.addColorStop(1, ink("cover-end")); c.fillStyle = g }
+      c.fill(); c.globalAlpha = 1
+    }
+    // The amount rolls up like a meter, and goes back to where it stands on the page.
+    const big = Math.min((W - 2 * edge) / span, H * 0.24, 190), away = sweep(part(t, back, BACK)), rise = (1 - settling(part(t, 420, 520))) * H * 0.5
+    const size = (big + (40 - big) * away) * (t > last ? 1 + 0.06 * springing((t - last) / 1000) : 1); c.font = "800 40px Anek, sans-serif"
+    const m = c.measureText("0"), line = home.top + (home.height + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2, x = edge + (home.left - edge) * away, base = H * 0.58 + rise, y = base + (line - base) * away, seen = part(t, 420, 60)
+    if (seen > 0) { let nth = 0; words.forEach((d, i) => {
+      const at = x + places[i][0] * size, room = places[i][1] * size; if (!(d >= "0" && d <= "9")) return write(d, at, y, size, ink("mark"), seen)
+      const begins = from[from.length - n + nth] ?? 0, turns = ((+d - begins + 10) % 10) + 10 * (2 + (nth >> 1)), since = (t - locks[nth]) / 1000
+      const stands = +d - turns * (1 - part(t, 420, locks[nth] - 420)) ** 3 + (since > 0 ? 0.09 * springing(since) * part(since, 0, 0.03) : 0), low = Math.floor(stands); nth++
+      c.save(); c.beginPath(); c.rect(at - size * 0.03, y - size * 0.73, room + size * 0.06, size * 0.77); c.clip(); c.font = `800 ${size}px Anek, sans-serif`
+      for (const k of [0, 1]) { const digit = String(((low + k) % 10 + 10) % 10); write(digit, at + (room - c.measureText(digit).width) / 2, y + (low + k - stands) * size, size, ink("mark"), seen) }
+      c.restore()
+    }) }
+    const told = settling(part(t, 620, 260)) * (1 - part(t, back - 60, 160)), under = H * 0.58 + small * 2 + (1 - settling(part(t, 620, 420))) * 40
+    if (told > 0) { const w = write("+₹45,000", edge, under, small * 1.5, ink("on-cover"), told); write("Salary", edge + w + 14, under, small * 1.5, ink("on-cover"), told); write("Left this month", edge, under + small * 1.5, small, ink("on-cover"), told, 600) }
+    // Penny rides on the last digit, and is thrown a little by each one that locks.
+    let hop = 0; locks.forEach((lock, i) => { const end = i === n - 1, u = part(t, lock, end ? 420 : 120); hop += 4 * u * (1 - u) * (end ? 46 : 7) })
+    const tall = Math.min(200, Math.max(116, big * 1.05)), off = part(t, back - 120, 260) ** 2
+    if (t >= last) penny.dataset.mood = "party"
+    penny.style.width = penny.style.height = tall + "px"; penny.style.opacity = part(t, 420, 30)
+    penny.style.transform = `translate(${edge + span * big - tall * 0.98}px, ${base - big * 0.69 - tall * 0.93 - hop - off * H}px) rotate(${off * 50}deg)`
+  }, penny)
 }
 
 // A theme, for the page and for the phone that shows it.
