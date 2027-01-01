@@ -113,6 +113,7 @@ details[open]::details-content { block-size: auto }
 details p { padding: 0 22px 20px; color: var(--soft) }
 .ask h2 { margin-bottom: 24px }
 footer { color: var(--soft); padding-bottom: 40px; font-size: 1rem }
+footer a { display: table; color: var(--text); font-weight: 700; padding-block: 12px; text-underline-offset: 3px }
 
 /* Movement only where it is wanted. Without it, or without scripts, everything is simply there. */
 @media (prefers-reduced-motion: no-preference) {
@@ -251,7 +252,7 @@ footer { color: var(--soft); padding-bottom: 40px; font-size: 1rem }
 </section>
 </main>
 
-<footer><div class="wrap">Pennypage. Names and amounts in the pictures are made up.</div></footer>
+<footer><div class="wrap"><a href="privacy.html">Privacy policy</a>Names and amounts in the pictures are made up.</div></footer>
 <script>
 const still = matchMedia("(prefers-reduced-motion: reduce)")
 const $ = (q) => document.querySelector(q)
