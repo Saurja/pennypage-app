@@ -16,8 +16,20 @@
 <link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Anek; src: url(anek.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
-:root { color-scheme: light dark; --gold: #FFB81C; --glow: #FFCE5E; --ink: #1D1606; --desk: #F7F2E8; --paper: #fff; --text: #1D1606; --soft: #5E5440; --line: #E6DDC9; --cover: #FFB81C; --on-cover: #1D1606; --mark: #1D1606; --get: #0B6B3A; --owe: #B3261E; --spring: cubic-bezier(.3, 1.5, .5, 1) }
-@media (prefers-color-scheme: dark) { :root { --glow: #2A2110; --desk: #15110A; --paper: #221D14; --text: #F6EEDC; --soft: #BDB199; --line: #3A3224; --cover: #0D0A05; --on-cover: #F6EEDC; --mark: #FFB81C; --get: #6FD3A0; --owe: #FF9B8F } }
+:root { color-scheme: light dark; --spring: cubic-bezier(.3, 1.5, .5, 1); --gold: #FFB81C; --spark: #FF4F6D; --desk: #FBF4E6; --paper: #fff; --text: #1D1607; --soft: #615C51; --line: #EEE2C9; --cover: #FFB81C; --cover-end: #FF8A3D; --on-cover: #1D1607; --mark: #1D1607; --get: #0A6547; --owe: #B3201A; --deep: #0F0C06; --deep-end: #3A2208; --deep-line: #44413D; --deep-soft: #CACAC8 }
+:root[data-look=grape] { --gold: #E2F23E; --spark: #FF5FB2; --desk: #F5F2FD; --paper: #fff; --text: #1A1033; --soft: #5F5870; --line: #E3DBFA; --cover: #5A2BE0; --cover-end: #9A2FD6; --on-cover: #FFFFFF; --mark: #FFFFFF; --get: #0A6547; --owe: #B3201A; --deep: #140B2E; --deep-end: #45148A; --deep-line: #48415C; --deep-soft: #CBC9D1 }
+:root[data-look=lagoon] { --gold: #FFD23F; --spark: #FF7A59; --desk: #F0F4FC; --paper: #fff; --text: #0A1B2E; --soft: #545F6D; --line: #D6E1F7; --cover: #0B4FD0; --cover-end: #00779C; --on-cover: #FFFFFF; --mark: #FFFFFF; --get: #0A6547; --owe: #B3201A; --deep: #06162B; --deep-end: #05486A; --deep-line: #3D495A; --deep-soft: #C8CCD0 }
+:root[data-look=bubblegum] { --gold: #FFA9CF; --spark: #35C3F0; --desk: #FBF1F5; --paper: #fff; --text: #2B0A1F; --soft: #6B5462; --line: #F5D8E3; --cover: #C2185B; --cover-end: #8E24AA; --on-cover: #FFFFFF; --mark: #FFFFFF; --get: #0A6547; --owe: #B3201A; --deep: #260A20; --deep-end: #6B1550; --deep-line: #564051; --deep-soft: #CFC9CE }
+:root[data-look=neon] { --gold: #2DE2FF; --spark: #FF4FD8; --desk: #0E0D1B; --paper: #1C1A38; --text: #EEFDFF; --soft: #B3BDC7; --line: #373550; --cover: #0A0A16; --cover-end: #3A1070; --on-cover: #EEFDFF; --mark: #2DE2FF; --get: #6FD3AB; --owe: #FF9C8C; --deep: #0A0A16; --deep-end: #3A1070; --deep-line: #404049; --deep-soft: #C9C9CC }
+:root[data-look=espresso] { --gold: #F3C08B; --spark: #E8604C; --desk: #F4F2F1; --paper: #fff; --text: #24150D; --soft: #665B56; --line: #E0DBD8; --cover: #4A2B1C; --cover-end: #7C4A2A; --on-cover: #FFFFFF; --mark: #FFFFFF; --get: #0A6547; --owe: #B3201A; --deep: #17100C; --deep-end: #4A2C1A; --deep-line: #4A4541; --deep-soft: #CCCACA }
+@media (prefers-color-scheme: dark) {
+  :root { --gold: #FFB81C; --spark: #FF6B7F; --desk: #171410; --paper: #332A1A; --text: #FFF9ED; --soft: #C6BFB2; --line: #4B4435; --cover: #0F0C06; --cover-end: #3A2208; --on-cover: #FFF9ED; --mark: #FFB81C; --get: #6FD3AB; --owe: #FF9C8C; --deep: #0F0C06; --deep-end: #3A2208; --deep-line: #44413D; --deep-soft: #CACAC8 }
+  :root[data-look=grape] { --gold: #E9F84B; --spark: #FF7AC6; --desk: #110E1B; --paper: #221C38; --text: #FDFEF1; --soft: #C0BFBD; --line: #3D3750; --cover: #140B2E; --cover-end: #45148A; --on-cover: #FDFEF1; --mark: #E9F84B; --get: #6FD3AB; --owe: #FF9C8C; --deep: #140B2E; --deep-end: #45148A; --deep-line: #48415C; --deep-soft: #CBC9D1 }
+  :root[data-look=lagoon] { --gold: #FFD84D; --spark: #FF8A6B; --desk: #0C111B; --paper: #162438; --text: #FFFCF1; --soft: #BEC0BD; --line: #323E50; --cover: #06162B; --cover-end: #05486A; --on-cover: #FFFCF1; --mark: #FFD84D; --get: #6FD3AB; --owe: #FF9C8C; --deep: #06162B; --deep-end: #05486A; --deep-line: #3D495A; --deep-soft: #C8CCD0 }
+  :root[data-look=bubblegum] { --gold: #FFA6D2; --spark: #7FE3FF; --desk: #170E16; --paper: #331D2C; --text: #FFF8FB; --soft: #C6BBC1; --line: #4B3845; --cover: #260A20; --cover-end: #6B1550; --on-cover: #FFF8FB; --mark: #FFA6D2; --get: #6FD3AB; --owe: #FF9C8C; --deep: #260A20; --deep-end: #6B1550; --deep-line: #564051; --deep-soft: #CFC9CE }
+  :root[data-look=neon] { --gold: #2DE2FF; --spark: #FF4FD8; --desk: #0E0D1B; --paper: #1C1A38; --text: #EEFDFF; --soft: #B3BDC7; --line: #373550; --cover: #0A0A16; --cover-end: #3A1070; --on-cover: #EEFDFF; --mark: #2DE2FF; --get: #6FD3AB; --owe: #FF9C8C; --deep: #0A0A16; --deep-end: #3A1070; --deep-line: #404049; --deep-soft: #C9C9CC }
+  :root[data-look=espresso] { --gold: #F0BE8A; --spark: #E8705A; --desk: #141113; --paper: #2A2322; --text: #FEFAF6; --soft: #C3BEBB; --line: #443D3D; --cover: #17100C; --cover-end: #4A2C1A; --on-cover: #FEFAF6; --mark: #F0BE8A; --get: #6FD3AB; --owe: #FF9C8C; --deep: #17100C; --deep-end: #4A2C1A; --deep-line: #4A4541; --deep-soft: #CCCACA }
+}
 * { box-sizing: border-box; margin: 0 }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
 body { font: 400 1.125rem/1.55 Anek, system-ui, sans-serif; background: var(--desk); color: var(--text); overflow-x: clip }
@@ -31,21 +43,22 @@ img, svg { display: block; max-width: 100% }
 img { height: auto }
 button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none }
-:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; border-radius: 12px }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 12px }
 
 /* The cover, and the book that takes in every expense. */
-header { background: var(--cover); color: var(--on-cover); border-radius: 0 0 36px 36px; overflow: hidden; position: relative }
-.bar { padding-block: 22px 0; font-weight: 800; font-size: 1.4rem }
+header { background: linear-gradient(135deg, var(--cover), var(--cover-end)); color: var(--on-cover); border-radius: 0 0 36px 36px; overflow: hidden; position: relative }
+.bar { padding-block: 22px 0; font-weight: 800; font-size: 1.4rem; display: flex; justify-content: space-between; align-items: center }
+.mini .bar { display: block }
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-block: 20px 56px }
 .hero p { font-size: 1.3rem; margin-top: 20px; max-width: 31ch }
-.go { display: inline-block; margin-top: 30px; padding: 15px 28px; border-radius: 16px; background: var(--mark); color: var(--cover); font-weight: 700; text-decoration: none; transition: transform .25s var(--spring) }
+.go { display: inline-block; margin-top: 30px; padding: 15px 28px; border-radius: 16px; background: var(--mark); color: var(--cover); font-weight: 700; text-decoration: none; transition: transform .25s var(--spring); box-shadow: 0 6px 0 color-mix(in srgb, var(--mark), #777 55%) }
 .go:hover { transform: translateY(-3px) } .go:active { transform: scale(.95) }
 .hero .when { font-size: 1.05rem; margin-top: 16px; max-width: none }
 .stage { position: relative; height: 480px; perspective: 900px }
-.stage::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 400px; max-width: 100%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--glow) }
-.total { position: absolute; z-index: 3; top: 0; left: 50%; translate: -50% 0; min-width: 232px; padding: 12px 24px 8px; border-radius: 20px; background: #1D1606; color: #F6EEDC; text-align: center; font-size: 1.05rem; line-height: 1.3 }
+.stage::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 400px; max-width: 100%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--on-cover); opacity: .13 }
+.total { position: absolute; z-index: 3; top: 0; left: 50%; translate: -50% 0; min-width: 232px; padding: 12px 24px 8px; border-radius: 20px; background: var(--deep); color: #fff; text-align: center; font-size: 1.05rem; line-height: 1.3 }
 .total b { display: block; font-size: 2.5rem; line-height: 1.1; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums }
-@media (prefers-color-scheme: dark) { .total { background: #221D14 } }
+@media (prefers-color-scheme: dark) { .total { background: var(--paper) } }
 .book { position: absolute; z-index: 2; left: 50%; bottom: 20px; width: 270px; margin-left: -135px; padding: 0; transform-origin: 50% 90% }
 .book svg { width: 100%; overflow: visible }
 .book, .pal { user-select: none; -webkit-user-select: none; outline: none }
@@ -54,6 +67,9 @@ header { background: var(--cover); color: var(--on-cover); border-radius: 0 0 36
 .coin { position: absolute; z-index: 6; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; display: grid; place-items: center; background: #FFD978; border: 3px solid #1D1606; color: #1D1606; font-weight: 800; font-size: 1rem; line-height: 1; pointer-events: none }
 .doodle { position: absolute; z-index: 1; width: 58px; fill: none; stroke: var(--on-cover); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .32; overflow: visible }
 .look { transition: transform .12s linear }
+.penny { overflow: visible } .penny .front { fill: var(--gold) } .penny .shade { fill: color-mix(in srgb, var(--gold), #1D1607 32%) } .penny .s { stroke: var(--gold) } .penny .hand { fill: color-mix(in srgb, var(--gold), #fff 32%) } .penny .quiff, .penny .tongue { fill: var(--spark) } .penny .cheek { fill: var(--spark); opacity: .5 }
+.penny .up-arms, .penny .wow, .penny .hurt { display: none }
+.penny[data-mood=wow] :is(.up-arms, .wow), .penny[data-mood=hurt] .hurt { display: inline } .penny[data-mood] .calm, .penny[data-mood] .down { display: none }
 .lid { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1) } 97% { transform: scaleY(.08) } }
 .slip { position: absolute; z-index: 4; left: 50%; top: 58%; display: flex; gap: 14px; padding: 9px 16px; border-radius: 12px; background: #fff; color: #1D1606; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 20px rgb(29 22 6 / .2); pointer-events: none }
@@ -95,8 +111,8 @@ li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 /* Two ribbons of small payments, pulled by the scroll. */
 .ribbons { overflow: clip; padding-block: 46px; margin-block: 10px; font-weight: 800; font-size: clamp(1.2rem, 3vw, 2rem); line-height: 1; white-space: nowrap }
 .ribbon { width: 108vw; margin-left: -4vw; padding: 15px 0; rotate: -2.4deg; background: var(--gold); color: #1D1606 } .ribbon div { width: max-content }
-.ribbon + .ribbon { rotate: 2deg; margin-top: -14px; background: #1D1606; color: var(--gold) }
-@media (prefers-color-scheme: dark) { .ribbon + .ribbon { background: #2B2312 } }
+.ribbon + .ribbon { rotate: 2deg; margin-top: -14px; background: var(--deep); color: var(--gold) }
+@media (prefers-color-scheme: dark) { .ribbon + .ribbon { background: var(--deep-end) } }
 .ribbons span { margin-inline: .7em }
 
 /* Payments that add up to one balance. */
@@ -116,6 +132,32 @@ li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 .share i { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; color: #fff }
 .share b { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums }
 
+/* The sting and the wow, over the whole page as in the app. */
+.feel { text-align: center } .feel p { color: var(--soft); max-width: 46ch; margin: 18px auto 0 } .feel .pal { position: relative; width: min(230px, 56vw); margin: 34px auto 12px; display: block }
+.pair { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px }
+.push { --c: var(--gold); padding: 16px 28px 15px; border-radius: 18px; background: linear-gradient(rgb(255 255 255 / .3), transparent 60%), var(--c); color: #1D1607; font-weight: 800; box-shadow: 0 7px 0 color-mix(in srgb, var(--c), #000 38%); transition: transform .08s, box-shadow .08s }
+.push:active { transform: translateY(6px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c), #000 38%) } .push.bad { --c: #FF9C8C }
+.feel .off { font-size: 1rem }
+.over { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; display: grid; place-items: center; color: #1D1607 }
+.red { position: absolute; inset: 0; background: radial-gradient(closest-corner, transparent 40%, rgb(216 31 31 / .6)) }
+.cash { position: absolute; top: 24%; width: 290px; height: 128px; display: grid; place-items: center; border: 3px solid #1D1607; border-radius: 16px; background: #B3EBCD; outline: 2px solid rgb(29 22 7 / .4); outline-offset: -13px; font-size: 2.7rem; font-weight: 800; color: #B3201A; text-shadow: 0 0 3px #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff }
+.cash.l { clip-path: polygon(0 0, 52% 0, 49% 14%, 52% 28%, 48% 42%, 52% 57%, 48% 71%, 51% 86%, 49% 100%, 0 100%) } .cash.r { clip-path: polygon(100% 0, 52% 0, 49% 14%, 52% 28%, 48% 42%, 52% 57%, 48% 71%, 51% 86%, 49% 100%, 100% 100%) }
+.says { position: absolute; top: calc(24% + 150px); display: flex; align-items: center; gap: 14px; padding: 12px 26px 12px 16px; border: 3px solid #1D1607; border-radius: 24px; background: #fff; text-align: left; line-height: 1.25; rotate: 2deg } .says svg { width: 92px } .says b { display: block; font-size: 1.5rem; font-weight: 800 }
+.rays { position: absolute; inset: 0; background: color-mix(in srgb, var(--desk), transparent 14%) } .rays::before { content: ""; position: absolute; left: 50%; top: 50%; width: 200vmax; aspect-ratio: 1; margin: -100vmax; background: repeating-conic-gradient(color-mix(in srgb, var(--gold), transparent 55%) 0 15deg, transparent 15deg 30deg); animation: spin 26s linear infinite; mask: radial-gradient(#000 8%, transparent 62%) } @keyframes spin { to { rotate: 1turn } }
+.big { position: relative; text-align: center; color: var(--text) } .big svg { width: min(250px, 58vw); margin: 4px auto }
+.big .shout { display: flex; justify-content: center; font-size: clamp(3.2rem, 15vw, 6.5rem); font-weight: 800; line-height: 1 } .shout span { color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 12px #1D1607 } .shout span:nth-child(even) { color: var(--spark) }
+.big .sum-up { font-size: clamp(2.8rem, 12vw, 5rem); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; paint-order: stroke fill; -webkit-text-stroke: 12px var(--desk) }
+.fleck { position: absolute; left: 0; top: 0; width: 14px; height: 7px; border-radius: 4px } .fleck.coin { width: 34px; height: 34px; margin: 0; border-radius: 50%; left: 0; top: 0 } .fleck.cashlet { width: 54px; height: 28px; border: 2.5px solid #1D1607; background: #8ADFB2 radial-gradient(circle, transparent 5px, #1D1607 5px 6.5px, transparent 7px) }
+
+/* Themes: the whole page changes with the one chosen. */
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; max-width: 460px }
+.looks button { padding: 8px 8px 10px; border-radius: 20px; font-weight: 700; line-height: 1.2; transition: transform .25s var(--spring) } .looks button:active { transform: scale(.94) }
+.looks i { display: block; height: 62px; border-radius: 14px; margin-bottom: 8px; position: relative; background: linear-gradient(135deg, var(--a), var(--b)) } .looks i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -15px; border-radius: 9px; background: var(--c); border: 2.5px solid #1D1607 }
+.looks [aria-pressed=true] { background: var(--gold); color: #1D1607; box-shadow: inset 0 0 0 2.5px #1D1607 }
+.dots { display: flex; gap: 2px } .dots button { width: 34px; height: 44px; display: grid; place-items: center } .dots button::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--c) 50%); box-shadow: 0 0 0 2px var(--on-cover); transition: transform .25s var(--spring) } .dots [aria-pressed=true]::before { transform: scale(1.35) }
+@media (max-width: 370px) { .dots { gap: 0 } .dots button { width: 27px } .dots button::before { width: 17px; height: 17px } }
+html:not(.js) :is(.dots, .looks, .pair) { display: none }
+
 /* Hide the amounts. */
 /* A shared group: three phones, and a locked envelope that carries each new bill to the others. */
 .soon { display: inline-block; background: var(--gold); color: #1D1606; font-weight: 700; font-size: 1rem; line-height: 1.2; padding: 8px 14px; border-radius: 12px; margin-bottom: 16px }
@@ -128,32 +170,32 @@ li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 @media (prefers-color-scheme: dark) { .mini { border-color: #4A3F28 } }
 .mini:first-child { grid-column: 1 / 3 }
 .steps li::before, .mini li::before { content: none }
-.mini .bar { background: #FFB81C; color: #1D1606; padding: 10px 12px; font-size: .92rem } .mini .bar strong { display: block; font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums }
+.mini .bar { background: var(--gold); color: #1D1606; padding: 10px 12px; font-size: .92rem } .mini .bar strong { display: block; font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums }
 .mini ul { list-style: none; padding: 6px 12px 10px; margin: 0; height: 112px; overflow: hidden; font-size: .95rem }
 .mini li { padding-inline: 0; display: flex; justify-content: space-between; gap: 8px; padding-block: 5px; white-space: nowrap } .mini li b { font-weight: 800 }
 .trio > button { grid-column: 1 / 3; padding: 14px 26px; border-radius: 16px; background: var(--gold); color: #1D1606; font-weight: 700; transition: transform .2s } .trio > button:active { transform: scale(.95) }
-.post { position: absolute; z-index: 5; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 14px; display: grid; place-items: center; background: #1D1606; color: #FFB81C; box-shadow: 0 8px 18px rgb(29 22 6 / .3); pointer-events: none }
+.post { position: absolute; z-index: 5; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 14px; display: grid; place-items: center; background: #1D1606; color: var(--gold); box-shadow: 0 8px 18px rgb(29 22 6 / .3); pointer-events: none }
 .post svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 
-.safe { background: #1D1606; color: #F6EEDC; border-radius: 36px }
+.safe { background: linear-gradient(150deg, var(--deep), var(--deep-end)); color: #fff; border-radius: 36px }
 .safe .top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 88px); align-items: center }
-.safe .top p { color: #D8CCB2; margin-top: 16px; font-size: 1.25rem }
+.safe .top p { color: var(--deep-soft); margin-top: 16px; font-size: 1.25rem }
 .eye { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 13px 24px 13px 18px; border-radius: 16px; background: var(--gold); color: #1D1606; font-weight: 700; transition: transform .25s var(--spring) }
 .eye:active { transform: scale(.94) }
 .safe :focus-visible { outline-color: #F6EEDC }
 .eye svg { width: 28px; height: 28px; fill: none; stroke: #1D1606; stroke-width: 2; stroke-linecap: round }
 .eye .open { transform-origin: 12px 12px; transition: transform .3s } .eye .shut { opacity: 0; transition: opacity .15s .12s }
 .eye[aria-pressed=true] .open { transform: scaleY(0) } .eye[aria-pressed=true] .shut { opacity: 1 }
-.peek { position: relative } .peek .pal { position: absolute; z-index: 0; width: 120px; right: 34px; bottom: calc(100% - 46px) } .ledger { position: relative; z-index: 1 }
+.peek { position: relative } .peek .pal { position: absolute; z-index: 0; width: 120px; right: 34px; bottom: calc(100% - 22px) } .ledger { position: relative; z-index: 1 }
 .pal { padding: 0 } .pal svg { width: 100%; overflow: visible }
 .pal.shy .lid { animation: none; transform: scaleY(.1) } .lid { transition: transform .2s }
-.ledger { background: #2B2312; border-radius: 24px; padding: 10px 24px }
+.ledger { background: color-mix(in srgb, var(--deep), #fff 9%); border-radius: 24px; padding: 10px 24px }
 .ledger div { display: flex; justify-content: space-between; padding-block: 15px; font-size: 1.2rem }
-.ledger div + div { border-top: 2px dashed #4A3D20 }
+.ledger div + div { border-top: 2px dashed var(--deep-line) }
 .ledger b { font-weight: 800; font-variant-numeric: tabular-nums }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(48px, 7vw, 80px) }
 .facts div { border-top: 2px dashed var(--gold); padding-top: 18px }
-.facts p { color: #D8CCB2; margin-top: 6px; font-size: 1.05rem }
+.facts p { color: var(--deep-soft); margin-top: 6px; font-size: 1.05rem }
 
 .ask { max-width: 720px }
 details { background: var(--paper); border-radius: 18px; margin-top: 12px; interpolate-size: allow-keywords }
@@ -167,8 +209,8 @@ details p { padding: 0 22px 20px; color: var(--soft) }
 .ask h2 { margin-bottom: 24px }
 /* Whatever flies in from the side must not widen the page, or phones zoom out. */
 section, footer { overflow-x: clip }
-footer { position: relative; margin-top: 190px; padding-block: 64px 26px; text-align: center; background: var(--cover); color: var(--on-cover); border-radius: 36px 36px 0 0; font-size: 1rem }
-footer .pal { position: absolute; z-index: 1; left: 50%; top: -142px; width: 158px; margin-left: -79px }
+footer { position: relative; margin-top: 190px; padding-block: 64px 26px; text-align: center; background: linear-gradient(135deg, var(--cover), var(--cover-end)); color: var(--on-cover); border-radius: 36px 36px 0 0; font-size: 1rem }
+footer .pal { position: absolute; z-index: 1; left: 50%; top: -147px; width: 158px; margin-left: -79px }
 .word { font-size: clamp(3.4rem, 17.5vw, 15rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; overflow: clip; padding-bottom: .12em } .word span { display: inline-block }
 footer a { display: inline-block; color: inherit; font-weight: 700; padding: 12px; text-underline-offset: 3px }
 footer p { opacity: .8 }
@@ -218,7 +260,7 @@ footer p { opacity: .8 }
 <body>
 <header>
   <div class="wrap">
-    <div class="bar">Pennypage</div>
+    <div class="bar">Pennypage<div class="dots" role="group" aria-label="Page colours"><button data-look="marigold" aria-pressed="true" aria-label="Marigold colours" style="--a:#FFB81C;--b:#FF8A3D;--c:#FFB81C"></button><button data-look="grape" aria-pressed="false" aria-label="Grape colours" style="--a:#5A2BE0;--b:#9A2FD6;--c:#E2F23E"></button><button data-look="lagoon" aria-pressed="false" aria-label="Lagoon colours" style="--a:#0B4FD0;--b:#00779C;--c:#FFD23F"></button><button data-look="bubblegum" aria-pressed="false" aria-label="Bubblegum colours" style="--a:#C2185B;--b:#8E24AA;--c:#FFA9CF"></button><button data-look="neon" aria-pressed="false" aria-label="Neon colours" style="--a:#0A0A16;--b:#3A1070;--c:#2DE2FF"></button><button data-look="espresso" aria-pressed="false" aria-label="Espresso colours" style="--a:#4A2B1C;--b:#7C4A2A;--c:#F3C08B"></button></div></div>
     <div class="hero">
       <div>
         <h1><span style="--n:0">Your</span> <span style="--n:1">money,</span> <span style="--n:2">and</span> <span style="--n:3">the</span> <span style="--n:4">bills</span> <span style="--n:5">you</span> <span style="--n:6">share</span></h1>
@@ -232,14 +274,7 @@ footer p { opacity: .8 }
         <svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" data-deep="-34" data-turn="14" style="left:-14px;bottom:64px"><path d="M3.5,6.5h17v3.3a2.2,2.2 0,0 0,0 4.4v3.3h-17v-3.3a2.2,2.2 0,0 0,0 -4.4z"/></svg>
         <svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" data-deep="30" data-turn="-8" style="right:-10px;bottom:84px"><path d="M6,3.5h12v17l-3,-2l-3,2l-3,-2l-3,2zM9,12h6M9,15h3M9,8h6"/></svg>
         <div class="total">Left in January<b id="left">₹43,610</b></div>
-        <button class="book" aria-label="Add another expense to the book"><div class="tilt"><div class="bob"><svg viewBox="0 0 200 222" aria-hidden="true">
-          <path d="M124 172v42l13-11 13 11v-42z" fill="#fff" stroke="#1D1606" stroke-width="9" stroke-linejoin="round"/>
-          <path d="M150 12h18a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18z" fill="#FFF8E6" stroke="#1D1606" stroke-width="10"/>
-          <path d="M34 12h124v162H34a24 24 0 0 1-24-24V36a24 24 0 0 1 24-24z" fill="#FFB81C" stroke="#1D1606" stroke-width="10"/>
-          <path d="M37 34v118" stroke="#1D1606" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 19"/>
-          <g class="look"><g class="lid"><ellipse cx="76" cy="82" rx="10" ry="13" fill="#1D1606"/><ellipse cx="124" cy="82" rx="10" ry="13" fill="#1D1606"/></g></g>
-          <path class="mouth" d="M78 112q22 24 44 0" fill="#1D1606" fill-opacity="0" stroke="#1D1606" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg></div></div></button>
+        <button class="book" aria-label="Add another expense to the book"><div class="tilt"><div class="bob"><svg class="penny" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="95.5" rx="23" ry="2.5" fill="#1D1607" opacity=".16"/><path d="M41 80L40 91M61 80L62 91" stroke="#1D1607" stroke-width="7.4"/><path d="M41 80L40 91M61 80L62 91" class="s" stroke-width="3.4"/><ellipse cx="38.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><ellipse cx="63.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><g class="down"><path d="M22 58L12 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="12" cy="68" r="6.2" fill="#1D1607"/><path d="M22 58L12 68" class="s" stroke-width="3.6"/><circle cx="12" cy="68" r="4.1" class="hand"/><path d="M83 58L92 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="92" cy="68" r="6.2" fill="#1D1607"/><path d="M83 58L92 68" class="s" stroke-width="3.6"/><circle cx="92" cy="68" r="4.1" class="hand"/></g><g class="up-arms"><path d="M22 58L9 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="9" cy="33" r="6.2" fill="#1D1607"/><path d="M22 58L9 33" class="s" stroke-width="3.6"/><circle cx="9" cy="33" r="4.1" class="hand"/><path d="M83 58L94 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="94" cy="33" r="6.2" fill="#1D1607"/><path d="M83 58L94 33" class="s" stroke-width="3.6"/><circle cx="94" cy="33" r="4.1" class="hand"/></g><path class="quiff" d="M46 24C44 8 56 3 70 7L65.5 11.500L70 17C60 13 56 16 57 24z" stroke="#1D1607" stroke-width="3.2"/><rect x="28.5" y="23" width="58" height="61" rx="17" class="shade" stroke="#1D1607" stroke-width="3"/><rect x="25.2" y="21.6" width="58" height="61" rx="17" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.4"/><rect x="20" y="20" width="58" height="61" rx="17" class="front"/><path d="M28.5 22.300v56.400a17 17 0 0 1-8.5-14.700v-27a17 17 0 0 1 8.5-14.700z" fill="#1D1607" opacity=".2"/><ellipse cx="48" cy="27.5" rx="12" ry="3" fill="#fff" opacity=".55"/><path d="M24.6 34v35" stroke="#FFF8E8" stroke-width="2.2" stroke-dasharray="4 6.5"/><rect x="20" y="20" width="58" height="61" rx="17" stroke="#1D1607" stroke-width="3.6"/><g class="cheek"><ellipse cx="36.5" cy="58.2" rx="4.4" ry="2.7"/><ellipse cx="69.5" cy="58.2" rx="4.4" ry="2.7"/></g><g class="calm"><g class="look"><g class="lid"><ellipse cx="43" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="63" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="41.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="61.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="44.8" cy="50" rx="1" ry="1" fill="#fff"/><ellipse cx="64.8" cy="50" rx="1" ry="1" fill="#fff"/></g></g><path class="mouth" d="M48.5 57.500q4.5 6.5 9 0" stroke="#1D1607" stroke-width="3.6" fill="#1D1607" fill-opacity="0"/></g><g class="wow"><path d="M43.0 37.5L45.6 42.9L51.6 43.7L47.3 47.9L48.3 53.8L43.0 51.0L37.7 53.8L38.7 47.9L34.4 43.7L40.4 42.9zM63.0 37.5L65.6 42.9L71.6 43.7L67.3 47.9L68.3 53.8L63.0 51.0L57.7 53.8L58.7 47.9L54.4 43.7L60.4 42.9z" fill="#FFC93C" stroke="#1D1607" stroke-width="2.4"/><path d="M45 57h16a8 11 0 0 1-16 0z" fill="#1D1607" stroke="#1D1607" stroke-width="2.4"/><ellipse class="tongue" cx="53" cy="65" rx="4.5" ry="2.6"/></g><g class="hurt"><path d="M39 42.500L47 47L39 51.500M67 42.500L59 47L67 51.500M45 62Q47.7 57 50.3 60.500Q53 64 55.7 60.500Q58.3 57 61 62" stroke="#1D1607" stroke-width="3.6"/><path class="tear" d="M71 50C76 55.5 73.6 59 71 59C68.4 59 66 55.5 71 50z" fill="#6CCBFF" stroke="#1D1607" stroke-width="1.5"/><g transform="rotate(-32 68 30)"><rect x="59.5" y="26.5" width="17" height="7" rx="3.5" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.7"/><ellipse cx="66.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/><ellipse cx="69.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/></g><path d="M21 62L37 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="37" cy="74" r="6.2" fill="#1D1607"/><path d="M21 62L37 74" class="s" stroke-width="3.6"/><circle cx="37" cy="74" r="4.1" class="hand"/><path d="M79 62L66 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="66" cy="74" r="6.2" fill="#1D1607"/><path d="M79 62L66 74" class="s" stroke-width="3.6"/><circle cx="66" cy="74" r="4.1" class="hand"/></g></svg></div></div></button>
         <div class="hint" aria-hidden="true">Tap the book to add one</div>
       </div>
     </div>
@@ -253,6 +288,30 @@ footer p { opacity: .8 }
     <div class="lines"><h2 aria-hidden="true">A month is a heap of little payments</h2><h2>Pennypage sorts it out</h2></div>
     <div class="tally" aria-hidden="true"><span id="day">31 January</span><span id="spent">₹6,300 spent</span></div>
     <div class="heap"><div class="bars"><div style="--h:1.0000;--c:#4B9B1F"><b>₹2,300</b><i></i><small>Groceries</small></div><div style="--h:0.5870;--c:#E0286B"><b>₹1,350</b><i></i><small>Food</small></div><div style="--h:0.2609;--c:#7B50E0"><b>₹600</b><i></i><small>Travel</small></div><div style="--h:0.8913;--c:#5B6BE8"><b>₹2,050</b><i></i><small>Fun</small></div></div></div>
+  </div>
+</section>
+
+<section class="feel" id="feel">
+  <div class="wrap">
+    <h2 class="up">Spending stings. Income is a wow.</h2>
+    <p class="up">Paying with a tap is so easy that you hardly notice it. So Penny, the little book, feels it for you. Try it.</p>
+    <button class="pal" id="penny" aria-label="Penny, Pennypage’s mascot"><svg class="penny" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="95.5" rx="23" ry="2.5" fill="#1D1607" opacity=".16"/><path d="M41 80L40 91M61 80L62 91" stroke="#1D1607" stroke-width="7.4"/><path d="M41 80L40 91M61 80L62 91" class="s" stroke-width="3.4"/><ellipse cx="38.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><ellipse cx="63.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><g class="down"><path d="M22 58L12 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="12" cy="68" r="6.2" fill="#1D1607"/><path d="M22 58L12 68" class="s" stroke-width="3.6"/><circle cx="12" cy="68" r="4.1" class="hand"/><path d="M83 58L92 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="92" cy="68" r="6.2" fill="#1D1607"/><path d="M83 58L92 68" class="s" stroke-width="3.6"/><circle cx="92" cy="68" r="4.1" class="hand"/></g><g class="up-arms"><path d="M22 58L9 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="9" cy="33" r="6.2" fill="#1D1607"/><path d="M22 58L9 33" class="s" stroke-width="3.6"/><circle cx="9" cy="33" r="4.1" class="hand"/><path d="M83 58L94 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="94" cy="33" r="6.2" fill="#1D1607"/><path d="M83 58L94 33" class="s" stroke-width="3.6"/><circle cx="94" cy="33" r="4.1" class="hand"/></g><path class="quiff" d="M46 24C44 8 56 3 70 7L65.5 11.500L70 17C60 13 56 16 57 24z" stroke="#1D1607" stroke-width="3.2"/><rect x="28.5" y="23" width="58" height="61" rx="17" class="shade" stroke="#1D1607" stroke-width="3"/><rect x="25.2" y="21.6" width="58" height="61" rx="17" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.4"/><rect x="20" y="20" width="58" height="61" rx="17" class="front"/><path d="M28.5 22.300v56.400a17 17 0 0 1-8.5-14.700v-27a17 17 0 0 1 8.5-14.700z" fill="#1D1607" opacity=".2"/><ellipse cx="48" cy="27.5" rx="12" ry="3" fill="#fff" opacity=".55"/><path d="M24.6 34v35" stroke="#FFF8E8" stroke-width="2.2" stroke-dasharray="4 6.5"/><rect x="20" y="20" width="58" height="61" rx="17" stroke="#1D1607" stroke-width="3.6"/><g class="cheek"><ellipse cx="36.5" cy="58.2" rx="4.4" ry="2.7"/><ellipse cx="69.5" cy="58.2" rx="4.4" ry="2.7"/></g><g class="calm"><g class="look"><g class="lid"><ellipse cx="43" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="63" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="41.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="61.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="44.8" cy="50" rx="1" ry="1" fill="#fff"/><ellipse cx="64.8" cy="50" rx="1" ry="1" fill="#fff"/></g></g><path class="mouth" d="M48.5 57.500q4.5 6.5 9 0" stroke="#1D1607" stroke-width="3.6" fill="#1D1607" fill-opacity="0"/></g><g class="wow"><path d="M43.0 37.5L45.6 42.9L51.6 43.7L47.3 47.9L48.3 53.8L43.0 51.0L37.7 53.8L38.7 47.9L34.4 43.7L40.4 42.9zM63.0 37.5L65.6 42.9L71.6 43.7L67.3 47.9L68.3 53.8L63.0 51.0L57.7 53.8L58.7 47.9L54.4 43.7L60.4 42.9z" fill="#FFC93C" stroke="#1D1607" stroke-width="2.4"/><path d="M45 57h16a8 11 0 0 1-16 0z" fill="#1D1607" stroke="#1D1607" stroke-width="2.4"/><ellipse class="tongue" cx="53" cy="65" rx="4.5" ry="2.6"/></g><g class="hurt"><path d="M39 42.500L47 47L39 51.500M67 42.500L59 47L67 51.500M45 62Q47.7 57 50.3 60.500Q53 64 55.7 60.500Q58.3 57 61 62" stroke="#1D1607" stroke-width="3.6"/><path class="tear" d="M71 50C76 55.5 73.6 59 71 59C68.4 59 66 55.5 71 50z" fill="#6CCBFF" stroke="#1D1607" stroke-width="1.5"/><g transform="rotate(-32 68 30)"><rect x="59.5" y="26.5" width="17" height="7" rx="3.5" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.7"/><ellipse cx="66.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/><ellipse cx="69.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/></g><path d="M21 62L37 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="37" cy="74" r="6.2" fill="#1D1607"/><path d="M21 62L37 74" class="s" stroke-width="3.6"/><circle cx="37" cy="74" r="4.1" class="hand"/><path d="M79 62L66 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="66" cy="74" r="6.2" fill="#1D1607"/><path d="M79 62L66 74" class="s" stroke-width="3.6"/><circle cx="66" cy="74" r="4.1" class="hand"/></g></svg></button>
+    <div class="pair"><button class="push bad" id="ouch">Spend ₹840</button><button class="push" id="yay">Get your salary</button></div>
+    <p class="off">Too much? Turn it down in the app’s settings.</p>
+    <div id="heard" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="wrap">
+    <div class="part">
+      <div>
+        <h2 class="up">Make it yours</h2>
+        <p class="up" style="margin-top:16px;color:var(--soft)">Six themes, with light and dark colours. Pick one and this page changes too.</p>
+        <div class="looks" role="group" aria-label="Themes"><button data-look="marigold" aria-pressed="true" style="--a:#FFB81C;--b:#FF8A3D;--c:#FFB81C"><i></i>Marigold</button><button data-look="grape" aria-pressed="false" style="--a:#5A2BE0;--b:#9A2FD6;--c:#E2F23E"><i></i>Grape</button><button data-look="lagoon" aria-pressed="false" style="--a:#0B4FD0;--b:#00779C;--c:#FFD23F"><i></i>Lagoon</button><button data-look="bubblegum" aria-pressed="false" style="--a:#C2185B;--b:#8E24AA;--c:#FFA9CF"><i></i>Bubblegum</button><button data-look="neon" aria-pressed="false" style="--a:#0A0A16;--b:#3A1070;--c:#2DE2FF"><i></i>Neon</button><button data-look="espresso" aria-pressed="false" style="--a:#4A2B1C;--b:#7C4A2A;--c:#F3C08B"><i></i>Espresso</button></div>
+      </div>
+      <div class="phone"><img id="shown" src="home-marigold.webp" width="600" height="1067" loading="lazy" alt="The app’s home page in the chosen theme."></div>
+    </div>
   </div>
 </section>
 
@@ -332,14 +391,7 @@ footer p { opacity: .8 }
         <p class="up">Privacy mode hides your income and balances with one tap, for when someone is beside you.</p>
         <button class="eye" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="open"><path d="M3 12C5.3 7.7 8.5 5.8 12 5.8S18.7 7.7 21 12c-2.3 4.300-5.500 6.200-9 6.200S5.300 16.300 3 12z"/><circle cx="12" cy="12" r="2.900" fill="#1D1606"/></g><path class="shut" d="M3 9.500C5.300 13.300 8.500 15 12 15s6.700-1.700 9-5.500M12 15v3.300M6.800 13.500l-1.700 2.700M17.200 13.500l1.700 2.700"/></svg><span>Hide amounts</span></button>
       </div>
-      <div class="peek"><button class="pal" aria-label="Pennypage’s mascot"><svg viewBox="0 0 200 222" aria-hidden="true">
-          <path d="M124 172v42l13-11 13 11v-42z" fill="#fff" stroke="#1D1606" stroke-width="9" stroke-linejoin="round"/>
-          <path d="M150 12h18a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18z" fill="#FFF8E6" stroke="#1D1606" stroke-width="10"/>
-          <path d="M34 12h124v162H34a24 24 0 0 1-24-24V36a24 24 0 0 1 24-24z" fill="#FFB81C" stroke="#1D1606" stroke-width="10"/>
-          <path d="M37 34v118" stroke="#1D1606" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 19"/>
-          <g class="look"><g class="lid"><ellipse cx="76" cy="82" rx="10" ry="13" fill="#1D1606"/><ellipse cx="124" cy="82" rx="10" ry="13" fill="#1D1606"/></g></g>
-          <path class="mouth" d="M78 112q22 24 44 0" fill="#1D1606" fill-opacity="0" stroke="#1D1606" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg></button><div class="ledger" id="ledger">
+      <div class="peek"><button class="pal" aria-label="Penny, Pennypage’s mascot"><svg class="penny" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="95.5" rx="23" ry="2.5" fill="#1D1607" opacity=".16"/><path d="M41 80L40 91M61 80L62 91" stroke="#1D1607" stroke-width="7.4"/><path d="M41 80L40 91M61 80L62 91" class="s" stroke-width="3.4"/><ellipse cx="38.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><ellipse cx="63.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><g class="down"><path d="M22 58L12 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="12" cy="68" r="6.2" fill="#1D1607"/><path d="M22 58L12 68" class="s" stroke-width="3.6"/><circle cx="12" cy="68" r="4.1" class="hand"/><path d="M83 58L92 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="92" cy="68" r="6.2" fill="#1D1607"/><path d="M83 58L92 68" class="s" stroke-width="3.6"/><circle cx="92" cy="68" r="4.1" class="hand"/></g><g class="up-arms"><path d="M22 58L9 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="9" cy="33" r="6.2" fill="#1D1607"/><path d="M22 58L9 33" class="s" stroke-width="3.6"/><circle cx="9" cy="33" r="4.1" class="hand"/><path d="M83 58L94 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="94" cy="33" r="6.2" fill="#1D1607"/><path d="M83 58L94 33" class="s" stroke-width="3.6"/><circle cx="94" cy="33" r="4.1" class="hand"/></g><path class="quiff" d="M46 24C44 8 56 3 70 7L65.5 11.500L70 17C60 13 56 16 57 24z" stroke="#1D1607" stroke-width="3.2"/><rect x="28.5" y="23" width="58" height="61" rx="17" class="shade" stroke="#1D1607" stroke-width="3"/><rect x="25.2" y="21.6" width="58" height="61" rx="17" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.4"/><rect x="20" y="20" width="58" height="61" rx="17" class="front"/><path d="M28.5 22.300v56.400a17 17 0 0 1-8.5-14.700v-27a17 17 0 0 1 8.5-14.700z" fill="#1D1607" opacity=".2"/><ellipse cx="48" cy="27.5" rx="12" ry="3" fill="#fff" opacity=".55"/><path d="M24.6 34v35" stroke="#FFF8E8" stroke-width="2.2" stroke-dasharray="4 6.5"/><rect x="20" y="20" width="58" height="61" rx="17" stroke="#1D1607" stroke-width="3.6"/><g class="cheek"><ellipse cx="36.5" cy="58.2" rx="4.4" ry="2.7"/><ellipse cx="69.5" cy="58.2" rx="4.4" ry="2.7"/></g><g class="calm"><g class="look"><g class="lid"><ellipse cx="43" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="63" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="41.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="61.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="44.8" cy="50" rx="1" ry="1" fill="#fff"/><ellipse cx="64.8" cy="50" rx="1" ry="1" fill="#fff"/></g></g><path class="mouth" d="M48.5 57.500q4.5 6.5 9 0" stroke="#1D1607" stroke-width="3.6" fill="#1D1607" fill-opacity="0"/></g><g class="wow"><path d="M43.0 37.5L45.6 42.9L51.6 43.7L47.3 47.9L48.3 53.8L43.0 51.0L37.7 53.8L38.7 47.9L34.4 43.7L40.4 42.9zM63.0 37.5L65.6 42.9L71.6 43.7L67.3 47.9L68.3 53.8L63.0 51.0L57.7 53.8L58.7 47.9L54.4 43.7L60.4 42.9z" fill="#FFC93C" stroke="#1D1607" stroke-width="2.4"/><path d="M45 57h16a8 11 0 0 1-16 0z" fill="#1D1607" stroke="#1D1607" stroke-width="2.4"/><ellipse class="tongue" cx="53" cy="65" rx="4.5" ry="2.6"/></g><g class="hurt"><path d="M39 42.500L47 47L39 51.500M67 42.500L59 47L67 51.500M45 62Q47.7 57 50.3 60.500Q53 64 55.7 60.500Q58.3 57 61 62" stroke="#1D1607" stroke-width="3.6"/><path class="tear" d="M71 50C76 55.5 73.6 59 71 59C68.4 59 66 55.5 71 50z" fill="#6CCBFF" stroke="#1D1607" stroke-width="1.5"/><g transform="rotate(-32 68 30)"><rect x="59.5" y="26.5" width="17" height="7" rx="3.5" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.7"/><ellipse cx="66.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/><ellipse cx="69.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/></g><path d="M21 62L37 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="37" cy="74" r="6.2" fill="#1D1607"/><path d="M21 62L37 74" class="s" stroke-width="3.6"/><circle cx="37" cy="74" r="4.1" class="hand"/><path d="M79 62L66 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="66" cy="74" r="6.2" fill="#1D1607"/><path d="M79 62L66 74" class="s" stroke-width="3.6"/><circle cx="66" cy="74" r="4.1" class="hand"/></g></svg></button><div class="ledger" id="ledger">
         <div>Salary <b>+₹45,000</b></div><div>Left in January <b>₹43,610</b></div><div>Asha owes you <b>₹1,100</b></div><div>You owe Meera <b>₹450</b></div>
       </div></div>
     </div>
@@ -365,14 +417,7 @@ footer p { opacity: .8 }
 </main>
 
 <footer>
-  <button class="pal" aria-label="Pennypage’s mascot"><svg viewBox="0 0 200 222" aria-hidden="true">
-          <path d="M124 172v42l13-11 13 11v-42z" fill="#fff" stroke="#1D1606" stroke-width="9" stroke-linejoin="round"/>
-          <path d="M150 12h18a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18z" fill="#FFF8E6" stroke="#1D1606" stroke-width="10"/>
-          <path d="M34 12h124v162H34a24 24 0 0 1-24-24V36a24 24 0 0 1 24-24z" fill="#FFB81C" stroke="#1D1606" stroke-width="10"/>
-          <path d="M37 34v118" stroke="#1D1606" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 19"/>
-          <g class="look"><g class="lid"><ellipse cx="76" cy="82" rx="10" ry="13" fill="#1D1606"/><ellipse cx="124" cy="82" rx="10" ry="13" fill="#1D1606"/></g></g>
-          <path class="mouth" d="M78 112q22 24 44 0" fill="#1D1606" fill-opacity="0" stroke="#1D1606" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg></button>
+  <button class="pal" aria-label="Penny, Pennypage’s mascot"><svg class="penny" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="95.5" rx="23" ry="2.5" fill="#1D1607" opacity=".16"/><path d="M41 80L40 91M61 80L62 91" stroke="#1D1607" stroke-width="7.4"/><path d="M41 80L40 91M61 80L62 91" class="s" stroke-width="3.4"/><ellipse cx="38.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><ellipse cx="63.75" cy="91.5" rx="5.25" ry="3" fill="#1D1607"/><g class="down"><path d="M22 58L12 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="12" cy="68" r="6.2" fill="#1D1607"/><path d="M22 58L12 68" class="s" stroke-width="3.6"/><circle cx="12" cy="68" r="4.1" class="hand"/><path d="M83 58L92 68" stroke="#1D1607" stroke-width="7.6"/><circle cx="92" cy="68" r="6.2" fill="#1D1607"/><path d="M83 58L92 68" class="s" stroke-width="3.6"/><circle cx="92" cy="68" r="4.1" class="hand"/></g><g class="up-arms"><path d="M22 58L9 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="9" cy="33" r="6.2" fill="#1D1607"/><path d="M22 58L9 33" class="s" stroke-width="3.6"/><circle cx="9" cy="33" r="4.1" class="hand"/><path d="M83 58L94 33" stroke="#1D1607" stroke-width="7.6"/><circle cx="94" cy="33" r="6.2" fill="#1D1607"/><path d="M83 58L94 33" class="s" stroke-width="3.6"/><circle cx="94" cy="33" r="4.1" class="hand"/></g><path class="quiff" d="M46 24C44 8 56 3 70 7L65.5 11.500L70 17C60 13 56 16 57 24z" stroke="#1D1607" stroke-width="3.2"/><rect x="28.5" y="23" width="58" height="61" rx="17" class="shade" stroke="#1D1607" stroke-width="3"/><rect x="25.2" y="21.6" width="58" height="61" rx="17" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.4"/><rect x="20" y="20" width="58" height="61" rx="17" class="front"/><path d="M28.5 22.300v56.400a17 17 0 0 1-8.5-14.700v-27a17 17 0 0 1 8.5-14.700z" fill="#1D1607" opacity=".2"/><ellipse cx="48" cy="27.5" rx="12" ry="3" fill="#fff" opacity=".55"/><path d="M24.6 34v35" stroke="#FFF8E8" stroke-width="2.2" stroke-dasharray="4 6.5"/><rect x="20" y="20" width="58" height="61" rx="17" stroke="#1D1607" stroke-width="3.6"/><g class="cheek"><ellipse cx="36.5" cy="58.2" rx="4.4" ry="2.7"/><ellipse cx="69.5" cy="58.2" rx="4.4" ry="2.7"/></g><g class="calm"><g class="look"><g class="lid"><ellipse cx="43" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="63" cy="47" rx="4.9" ry="6.3" fill="#1D1607"/><ellipse cx="41.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="61.5" cy="44.2" rx="2.1" ry="2.1" fill="#fff"/><ellipse cx="44.8" cy="50" rx="1" ry="1" fill="#fff"/><ellipse cx="64.8" cy="50" rx="1" ry="1" fill="#fff"/></g></g><path class="mouth" d="M48.5 57.500q4.5 6.5 9 0" stroke="#1D1607" stroke-width="3.6" fill="#1D1607" fill-opacity="0"/></g><g class="wow"><path d="M43.0 37.5L45.6 42.9L51.6 43.7L47.3 47.9L48.3 53.8L43.0 51.0L37.7 53.8L38.7 47.9L34.4 43.7L40.4 42.9zM63.0 37.5L65.6 42.9L71.6 43.7L67.3 47.9L68.3 53.8L63.0 51.0L57.7 53.8L58.7 47.9L54.4 43.7L60.4 42.9z" fill="#FFC93C" stroke="#1D1607" stroke-width="2.4"/><path d="M45 57h16a8 11 0 0 1-16 0z" fill="#1D1607" stroke="#1D1607" stroke-width="2.4"/><ellipse class="tongue" cx="53" cy="65" rx="4.5" ry="2.6"/></g><g class="hurt"><path d="M39 42.500L47 47L39 51.500M67 42.500L59 47L67 51.500M45 62Q47.7 57 50.3 60.500Q53 64 55.7 60.500Q58.3 57 61 62" stroke="#1D1607" stroke-width="3.6"/><path class="tear" d="M71 50C76 55.5 73.6 59 71 59C68.4 59 66 55.5 71 50z" fill="#6CCBFF" stroke="#1D1607" stroke-width="1.5"/><g transform="rotate(-32 68 30)"><rect x="59.5" y="26.5" width="17" height="7" rx="3.5" fill="#FFF8E8" stroke="#1D1607" stroke-width="1.7"/><ellipse cx="66.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/><ellipse cx="69.5" cy="30" rx="0.7" ry="0.7" fill="#1D1607"/></g><path d="M21 62L37 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="37" cy="74" r="6.2" fill="#1D1607"/><path d="M21 62L37 74" class="s" stroke-width="3.6"/><circle cx="37" cy="74" r="4.1" class="hand"/><path d="M79 62L66 74" stroke="#1D1607" stroke-width="7.6"/><circle cx="66" cy="74" r="6.2" fill="#1D1607"/><path d="M79 62L66 74" class="s" stroke-width="3.6"/><circle cx="66" cy="74" r="4.1" class="hand"/></g></svg></button>
   <div class="word up" aria-hidden="true"><span style="--n:0">P</span><span style="--n:1">e</span><span style="--n:2">n</span><span style="--n:3">n</span><span style="--n:4">y</span><span style="--n:5">p</span><span style="--n:6">a</span><span style="--n:7">g</span><span style="--n:8">e</span></div>
   <a href="privacy.html">Privacy policy</a>
   <p>Names and amounts on this page are made up.</p>
@@ -408,7 +453,7 @@ async function feed([name, amount], side) {
   stage.append(slip)
   const far = Math.min(190, stage.clientWidth / 2 - 40) * side
   const at = (x, y, turn, size) => `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${turn}deg) scale(${size})`
-  mouth.setAttribute("d", "M84 106q16 -6 32 0q6 22 -16 24q-22 -2 -16 -24"); mouth.setAttribute("fill-opacity", "1")
+  mouth.setAttribute("d", "M47 56q6 -2 12 0q3 11 -6 12q-9 -1 -6 -12"); mouth.setAttribute("fill-opacity", "1")
   await slip.animate([
     { transform: at(far, -210, side * 14, 0.6), opacity: 0, easing: "cubic-bezier(.2,.8,.4,1)" },
     { transform: at(far * 0.85, -120, side * 7, 1), opacity: 1, offset: 0.38, easing: "cubic-bezier(.3,0,.6,1)" },
@@ -416,7 +461,7 @@ async function feed([name, amount], side) {
     { transform: at(0, 10, 0, 0.12), opacity: 1 },
   ], { duration: 1050, fill: "forwards" }).finished
   slip.remove(); mouth.setAttribute("d", SMILE); mouth.setAttribute("fill-opacity", "0")
-  count(total + amount); coins(stage, amount > 1000 ? 16 : 5)
+  count(total + amount); coins(stage, amount > 1000 ? 16 : 5); feels(book.querySelector(".penny"), amount > 0 ? "wow" : "hurt", 620)
   book.animate([{ transform: "none" }, { transform: "scale(1.1,.9)" }, { transform: "scale(.95,1.06)" }, { transform: "none" }], { duration: 420, easing: "ease-out" })
 }
 function coins(where, n = 9) {
@@ -428,7 +473,8 @@ function coins(where, n = 9) {
   }
 }
 const jump = (e) => still.matches || e.animate([{ transform: "none" }, { transform: "scale(1.14,.8)", offset: 0.15 }, { transform: "translateY(-64px) scale(.92,1.1) rotate(-9deg)", offset: 0.45 }, { transform: "translateY(0) scale(1.1,.86)", offset: 0.78 }, { transform: "none" }], { duration: 620, easing: "ease-out" })
-document.querySelectorAll(".pal").forEach((pal) => pal.addEventListener("click", () => { jump(pal.firstElementChild); coins(pal) }))
+document.querySelectorAll(".pal").forEach((pal) => pal.addEventListener("click", () => { jump(pal.firstElementChild); coins(pal); feels(pal.firstElementChild, "wow", 700) }))
+const feels = (penny, mood, time) => { clearTimeout(penny.back); penny.dataset.mood = mood; penny.back = setTimeout(() => delete penny.dataset.mood, time) }
 let busy = Promise.resolve(), waiting = 0
 const queue = (one, side) => { waiting++; busy = busy.then(() => feed(one, side)).finally(() => waiting--); return busy }
 if (!still.matches) {
@@ -437,13 +483,71 @@ if (!still.matches) {
 } else $(".hint").classList.add("on")
 book.addEventListener("click", () => { jump($(".bob svg")); if ($(".hint").classList.contains("on") && waiting < 4) queue(extra[given % extra.length], given++ % 2 ? 1 : -1) })
 
+// The sting and the wow. Any touch ends them.
+const own = $("#penny .penny"); let over, turn = 0
+const made = (kind, text = "") => Object.assign(document.createElement("div"), { className: kind, textContent: text })
+function show(time, heard, ...parts) {
+  over?.remove(); const mine = over = made("over"); mine.ariaHidden = "true"; mine.append(...parts); document.body.append(mine); $("#heard").textContent = heard
+  setTimeout(() => still.matches ? mine.remove() : mine.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).finished.then(() => mine.remove()), time)
+  return mine
+}
+addEventListener("pointerdown", () => over?.remove())
+const copy = (mood) => { const one = own.cloneNode(true); one.dataset.mood = mood; return one }
+function flecks(where, n, kind, go) {
+  for (let i = 0; i < n; i++) {
+    const e = made("fleck " + kind, kind === "coin" ? "₹" : ""); if (!kind) e.style.background = ["#FFC22E", "#FF8A1F", "#FF4F8B", "#19B5D1", "#8B5CF6", "var(--gold)", "var(--spark)"][i % 7]
+    const { from, top, to, time, wait = 0 } = go(i), W = innerWidth, H = innerHeight, at = ([x, y], t) => `translate(${x * W}px, ${y * H}px) rotate(${t}deg)`, t = Math.random() * 500 - 250
+    where.append(e); e.animate([{ transform: at(from, 0), easing: "cubic-bezier(.1,.7,.5,1)" }, { transform: at(top, t), offset: 0.42, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: at(to, t * 2.4) }], { duration: time, delay: wait, fill: "both" })
+  }
+}
+const any = (a, b) => a + Math.random() * (b - a)
+$("#ouch").onclick = () => {
+  const says = made("says"), words = made(""), line = [["Ouch!", "₹840 gone"], ["There it goes", "Bye bye, ₹840"], ["That stung", "₹840 less this month"]][turn++ % 3]
+  words.append(Object.assign(document.createElement("b"), { textContent: line[0] }), line[1]); says.append(copy("hurt"), words)
+  const l = made("cash l", "−₹840"), r = made("cash r", "−₹840"), red = made("red"), box = show(still.matches ? 1600 : 1900, line.join(". "), ...(still.matches ? [says] : [red, l, r, says]))
+  feels(own, "hurt", 2100); navigator.vibrate?.([40, 50, 90])
+  if (still.matches) return
+  const shake = [0, -14, 12, -9, 7, -4, 2, 0].map((x, i) => ({ transform: x ? `translate(${x}px, ${(i % 2 ? 4 : -4)}px) rotate(${x / 18}deg)` : "none" }))
+  $("main").animate(shake, 460)
+  red.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 0 }], { duration: 900, fill: "forwards" })
+  ;[[l, -1], [r, 1]].forEach(([e, way]) => e.animate([{ transform: "scale(1.9) rotate(-4deg)", opacity: 0, easing: "cubic-bezier(.3,1.6,.5,1)" }, { transform: "scale(1) rotate(-4deg)", opacity: 1, offset: 0.12 }, { transform: "scale(1) rotate(-4deg)", opacity: 1, offset: 0.24, easing: "cubic-bezier(.4,0,.9,.7)" }, { transform: `translate(${way * 190}px, 560px) rotate(${way * 60}deg)`, opacity: 0 }], { duration: 1800, fill: "forwards" }))
+  says.animate([{ transform: "scale(1.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, delay: 430, easing: spring, fill: "backwards" })
+  flecks(box, 14, "coin", () => { const x = any(0.44, 0.52); return { from: [x, 0.3], top: [x + any(-0.16, 0.16), any(0.12, 0.26)], to: [x + any(-0.35, 0.35), 1.1], time: 1100, wait: 430 } })
+  box.querySelectorAll(".fleck").forEach((e) => e.animate([{ opacity: 0 }, { opacity: 0 }], 430))
+}
+$("#yay").onclick = () => {
+  const big = made("big"), shout = made("shout"), sum = made("sum-up", "+₹45,000"), word = ["Wowwww!", "Ka-ching!", "Yesssss!"][turn++ % 3]
+  ;[...word].forEach((c) => shout.append(Object.assign(document.createElement("span"), { textContent: c })))
+  const penny = copy("wow"), box = show(still.matches ? 1600 : 3000, word + " Plus ₹45,000", made("rays"), big); big.append(shout, penny, sum)
+  feels(own, "wow", 3200); navigator.vibrate?.([20, 60, 20, 60, 20, 60, 60])
+  if (still.matches) return
+  box.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], 200)
+  ;[...shout.children].forEach((e, i) => { e.animate([{ transform: "scale(0) rotate(-30deg)" }, { transform: "none" }], { duration: 480, delay: 120 + i * 50, easing: spring, fill: "backwards" }); e.animate([{ translate: "0 0" }, { translate: "0 -14px" }, { translate: "0 0" }], { duration: 640, delay: 700 + i * 70, iterations: 3 }) })
+  penny.animate([{ transform: "translateY(80vh) scale(.8,1.3)" }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.2,1.4,.4,1)" }); penny.animate([{ translate: "0 0" }, { translate: "0 -26px" }, { translate: "0 0" }], { duration: 480, delay: 620, iterations: 5, easing: "ease-in-out" })
+  const began = performance.now(); (function up(now) { const t = Math.max(0, Math.min(1, (now - began - 200) / 1100)); sum.textContent = "+" + rupees(45000 * (1 - (1 - t) ** 3)); if (t < 1) requestAnimationFrame(up); else sum.animate([{ transform: "scale(1.3)" }, { transform: "none" }], { duration: 420, easing: spring }) })(began)
+  flecks(box, 26, "coin", () => { const x = any(-0.45, 0.45); return { from: [0.5, 1.08], top: [0.5 + x * 0.7, any(0.15, 0.6)], to: [0.5 + x * 1.3, 1.1], time: 1700, wait: any(0, 1100) } })
+  flecks(box, 12, "cashlet", () => { const x = any(0, 0.95); return { from: [x, -0.1], top: [x + any(-0.1, 0.1), 0.4], to: [x + any(-0.1, 0.1), 1.1], time: 2400, wait: any(0, 700) } })
+  flecks(box, 70, "", (i) => { const l = i % 2; return { from: [l ? -0.03 : 1.03, any(0.5, 0.8)], top: [l ? any(0.05, 0.6) : any(0.4, 0.95), any(0, 0.4)], to: [l ? any(0.1, 0.8) : any(0.2, 0.9), 1.1], time: any(1500, 2300), wait: i % 3 ? any(0, 200) : any(900, 1100) } })
+  big.style.zIndex = 2
+}
+
+// A theme, for the page and for the phone that shows it.
+const picks = document.querySelectorAll("[data-look]:not(:root)")
+function dress() { document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--cover").trim() }
+picks.forEach((one) => { one.onclick = () => {
+  const look = one.dataset.look; document.documentElement.dataset.look = look; $("#shown").src = `home-${look}.webp`; dress()
+  picks.forEach((p) => p.setAttribute("aria-pressed", p.dataset.look === look))
+  if (!still.matches) $("#shown").parentElement.animate([{ scale: "1" }, { scale: ".95" }, { scale: "1" }], { duration: 380, easing: spring })
+} })
+dress(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dress)
+
 // Every mascot looks at the pointer, and the first one turns towards it, with the drawings around it further back.
 const looks = [...document.querySelectorAll(".look")], doodles = [...document.querySelectorAll(".doodle")]
 addEventListener("pointermove", (e) => {
   if (still.matches || e.pointerType === "touch") return
   for (const look of looks) {
     const box = look.ownerSVGElement.getBoundingClientRect(); if (box.bottom < -50 || box.top > innerHeight + 50) continue
-    const x = e.clientX - box.x - box.width / 2, y = e.clientY - box.y - box.height * 0.4, far = Math.hypot(x, y) || 1, go = Math.min(8, far / 30)
+    const x = e.clientX - box.x - box.width / 2, y = e.clientY - box.y - box.height * 0.4, far = Math.hypot(x, y) || 1, go = Math.min(2.4, far / 90)
     look.style.transform = `translate(${x / far * go}px, ${y / far * go}px)`
   }
   const h = e.clientX / innerWidth - 0.5, v = e.clientY / innerHeight - 0.5
