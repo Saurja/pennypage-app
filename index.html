@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennypage: your money and the bills you share</title>
+<meta name="description" content="An Android app for your own spending, budgets and the bills you split with friends. Your records stay on your phone, encrypted.">
+<meta property="og:title" content="Pennypage">
+<meta property="og:description" content="Your money, and the bills you share, in one small book.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saurja.github.io/pennypage-app/">
+<meta property="og:image" content="https://saurja.github.io/pennypage-app/feature.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFB81C">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Anek; src: url(anek.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
+:root { color-scheme: light dark; --gold: #FFB81C; --ink: #1D1606; --desk: #F7F2E8; --paper: #fff; --text: #1D1606; --soft: #5E5440; --line: #E6DDC9; --cover: #FFB81C; --on-cover: #1D1606; --mark: #1D1606 }
+@media (prefers-color-scheme: dark) { :root { --desk: #15110A; --paper: #221D14; --text: #F6EEDC; --soft: #BDB199; --line: #3A3224; --cover: #0D0A05; --on-cover: #F6EEDC; --mark: #FFB81C } }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { font: 400 1.125rem/1.55 Anek, system-ui, sans-serif; background: var(--desk); color: var(--text) }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.25rem); font-weight: 800; letter-spacing: -.02em }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -.015em }
+h3 { font-size: 1.2rem; font-weight: 700 }
+p { text-wrap: pretty }
+img { display: block; max-width: 100%; height: auto }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; border-radius: 8px }
+
+header { background: var(--cover); color: var(--on-cover); border-radius: 0 0 32px 32px; overflow: hidden }
+.bar { display: flex; align-items: center; gap: 12px; padding-block: 20px; font-weight: 800; font-size: 1.35rem }
+.bar img { width: 44px; border-radius: 12px }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-block: 32px 0 }
+.hero p { font-size: 1.3rem; margin-top: 20px; max-width: 30ch }
+.go { display: inline-block; margin-top: 32px; padding: 15px 28px; border-radius: 16px; background: var(--mark); color: var(--cover); font-weight: 700; text-decoration: none }
+.hero .when { font-size: 1.05rem; margin-top: 18px; max-width: none }
+.hero > div:first-child { padding-bottom: 48px }
+.hero .phone { margin: 0 auto -150px; position: relative; z-index: 1 }
+.stitch { position: relative; border-top: 2px dashed var(--on-cover); opacity: .55; margin: 0 24px 14px }
+
+.phone { width: min(300px, 78vw); border: 8px solid #1D1606; border-radius: 36px; overflow: hidden; background: #F7F2E8; box-shadow: 0 18px 40px rgb(29 22 6 / .18) }
+@media (prefers-color-scheme: dark) { .phone { border-color: #3A3224; box-shadow: none } }
+
+section { padding-block: clamp(56px, 9vw, 104px) }
+.part { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 88px); align-items: center }
+.part + .part { margin-top: clamp(64px, 10vw, 120px) }
+.part .phone { margin-inline: auto }
+.part.turned .phone { order: -1 }
+ul { list-style: none; padding: 0; margin-top: 24px; background: var(--paper); border-radius: 22px; padding-inline: 22px }
+li { padding-block: 16px }
+li + li { border-top: 1px solid var(--line) }
+li p { color: var(--soft); margin-top: 3px; font-size: 1.05rem }
+
+.safe { background: #1D1606; color: #F6EEDC; border-radius: 32px }
+.safe .wrap > p { color: #D8CCB2; margin-top: 16px; max-width: 56ch; font-size: 1.2rem }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 44px }
+.facts div { border-top: 2px dashed var(--gold); padding-top: 18px }
+.facts p { color: #D8CCB2; margin-top: 6px; font-size: 1.05rem }
+
+.ask { max-width: 720px }
+details { background: var(--paper); border-radius: 18px; margin-top: 12px }
+summary { cursor: pointer; padding: 18px 22px; font-weight: 700 }
+details p { padding: 0 22px 20px; color: var(--soft) }
+.ask h2 { margin-bottom: 24px }
+footer { color: var(--soft); padding-bottom: 40px; font-size: 1rem }
+
+@media (max-width: 760px) {
+  .hero, .part { grid-template-columns: 1fr }
+  .hero { gap: 40px; padding-top: 12px }
+  .hero > div:first-child { padding-bottom: 0 }
+  .hero p { max-width: none }
+  .hero .phone { margin-bottom: -190px }
+  .part.turned .phone { order: 0 }
+  .facts { grid-template-columns: 1fr 1fr; gap: 28px 22px }
+}
+@media (max-width: 420px) { .facts { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar"><img src="icon.png" alt="" width="44" height="44">Pennypage</div>
+    <div class="hero">
+      <div>
+        <h1>Your money, and the bills you share</h1>
+        <p>Note what you spend, see what’s left, and split bills with friends. All in one small book on your phone.</p>
+        <a class="go" href="#what">See what it does</a>
+        <p class="when">Free for Android. A beta is coming to Google Play.</p>
+      </div>
+      <div class="phone"><img src="1-home.webp" width="720" height="1280" alt="Pennypage’s Home page: what is left this month, the last 7 days of spending and the latest entries."></div>
+    </div>
+  </div>
+  <div class="stitch"></div>
+</header>
+
+<main>
+<section id="what">
+  <div class="wrap">
+    <div class="part">
+      <div>
+        <h2>See where it went</h2>
+        <ul>
+          <li><h3>Note it in seconds</h3><p>Type the amount and save. Add a category if you like.</p></li>
+          <li><h3>Know what’s left</h3><p>Add your income and set a budget, for the month or for a category.</p></li>
+          <li><h3>Compare months</h3><p>Each month has a report that shows what changed.</p></li>
+          <li><h3>Let rent and salary repeat</h3><p>They come up when they’re due, and you confirm them.</p></li>
+        </ul>
+      </div>
+      <div class="phone"><img loading="lazy" src="2-spending.webp" width="720" height="1280" alt="Spending for the month, by category."></div>
+    </div>
+
+    <div class="part turned">
+      <div>
+        <h2>Split without the sums</h2>
+        <ul>
+          <li><h3>With a group or one person</h3><p>Equally, by exact amounts or by shares.</p></li>
+          <li><h3>With people you don’t know</h3><p>Just say how many. Mark who has paid you back later.</p></li>
+          <li><h3>Your friends don’t need the app</h3><p>It’s your own record of who owes what.</p></li>
+        </ul>
+      </div>
+      <div class="phone"><img loading="lazy" src="3-split.webp" width="720" height="1280" alt="Splitting ₹1,500 with a group called Goa trip."></div>
+    </div>
+
+    <div class="part">
+      <div>
+        <h2>One balance for each person</h2>
+        <ul>
+          <li><h3>Who owes whom, at a glance</h3><p>Groups and loans add up to a single number.</p></li>
+          <li><h3>Remind them kindly</h3><p>Send a clear picture of what it’s for, in the app you choose.</p></li>
+          <li><h3>Pay in your own UPI app</h3><p>Pennypage copies the UPI ID. It never makes the payment.</p></li>
+        </ul>
+      </div>
+      <div class="phone"><img loading="lazy" src="4-people.webp" width="720" height="1280" alt="A list of people with what each one owes or is owed."></div>
+    </div>
+  </div>
+</section>
+
+<section class="safe">
+  <div class="wrap">
+    <h2>What you write stays with you</h2>
+    <p>The beta has no permission to use the internet, so it can’t send your records anywhere.</p>
+    <div class="facts">
+      <div><h3>No account</h3><p>Open it and start writing. There are no ads.</p></div>
+      <div><h3>Encrypted</h3><p>Records are locked with a key held by your phone.</p></div>
+      <div><h3>App lock</h3><p>Use your fingerprint, face or PIN.</p></div>
+      <div><h3>Your own backup</h3><p>Save a file that only your passphrase opens.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap ask">
+    <h2>Good to know</h2>
+    <details><summary>When can I get it?</summary><p>A beta is being prepared for Google Play. The link will be here when it’s open to everyone.</p></details>
+    <details><summary>Which phones does it work on?</summary><p>Android 8 and newer. There is no iPhone app yet.</p></details>
+    <details><summary>What if I lose my phone?</summary><p>Your records are only on your phone, so save a backup somewhere else. You can restore it on a new phone with your passphrase. Nobody can recover a forgotten passphrase.</p></details>
+    <details><summary>Does it move money?</summary><p>No. It keeps a record. You pay in your own UPI app, and it never asks for a PIN, card number or bank login.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Pennypage. Names and amounts in the pictures are made up.</div></footer>
+</body>
+</html>
