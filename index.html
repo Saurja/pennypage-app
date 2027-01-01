@@ -29,6 +29,7 @@ h3 { font-size: 1.2rem; font-weight: 700 }
 p { text-wrap: pretty }
 img, svg { display: block; max-width: 100% }
 img { height: auto }
+button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none }
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; border-radius: 12px }
 
@@ -40,14 +41,18 @@ header { background: var(--cover); color: var(--on-cover); border-radius: 0 0 36
 .go { display: inline-block; margin-top: 30px; padding: 15px 28px; border-radius: 16px; background: var(--mark); color: var(--cover); font-weight: 700; text-decoration: none; transition: transform .25s var(--spring) }
 .go:hover { transform: translateY(-3px) } .go:active { transform: scale(.95) }
 .hero .when { font-size: 1.05rem; margin-top: 16px; max-width: none }
-.stage { position: relative; height: 480px }
+.stage { position: relative; height: 480px; perspective: 900px }
 .stage::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 400px; max-width: 100%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--glow) }
 .total { position: absolute; z-index: 3; top: 0; left: 50%; translate: -50% 0; min-width: 232px; padding: 12px 24px 8px; border-radius: 20px; background: #1D1606; color: #F6EEDC; text-align: center; font-size: 1.05rem; line-height: 1.3 }
 .total b { display: block; font-size: 2.5rem; line-height: 1.1; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums }
 @media (prefers-color-scheme: dark) { .total { background: #221D14 } }
 .book { position: absolute; z-index: 2; left: 50%; bottom: 20px; width: 270px; margin-left: -135px; padding: 0; transform-origin: 50% 90% }
 .book svg { width: 100%; overflow: visible }
-.book:hover svg { transform: rotate(-2deg) } .book svg { transition: transform .4s var(--spring) }
+.book, .pal { user-select: none; -webkit-user-select: none; outline: none }
+.book:focus-visible::after, .pal:focus-visible::after { content: ""; position: absolute; inset: -14%; border: 4px dashed var(--on-cover); border-radius: 50% }
+.tilt { will-change: transform }
+.coin { position: absolute; z-index: 6; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; display: grid; place-items: center; background: #FFD978; border: 3px solid #1D1606; color: #1D1606; font-weight: 800; font-size: 1rem; line-height: 1; pointer-events: none }
+.doodle { position: absolute; z-index: 1; width: 58px; fill: none; stroke: var(--on-cover); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .32; overflow: visible }
 .look { transition: transform .12s linear }
 .lid { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1) } 97% { transform: scaleY(.08) } }
@@ -63,7 +68,7 @@ header { background: var(--cover); color: var(--on-cover); border-radius: 0 0 36
 section { padding-block: clamp(64px, 10vw, 120px) }
 .part { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 88px); align-items: center }
 .part + .part { margin-top: clamp(80px, 12vw, 150px) }
-.part > .phone, .part > .demo { margin-inline: auto }
+.part > .phone, .sum > .phone, .part > .demo { margin-inline: auto }
 .part.turned > :last-child { order: -1 }
 ul { list-style: none; padding: 0; margin-top: 26px }
 li { position: relative; padding: 14px 0 14px 46px }
@@ -71,11 +76,38 @@ li::before { content: ""; position: absolute; left: 0; top: 15px; width: 28px; h
 li svg { position: absolute; left: 5px; top: 20px; width: 18px; height: 18px; fill: none; stroke: #1D1606; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 }
 li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 
+/* A month of payments falls in a heap, and sorts itself into a chart as the page is scrolled. */
+.month { padding: 0; position: relative }
+.scene { position: relative; display: flex; flex-direction: column; overflow: clip; padding-block: clamp(56px, 9vh, 96px) 36px; min-height: 600px }
+.lines { display: grid; text-align: center } .lines h2 { grid-area: 1 / 1; font-size: clamp(2.1rem, 5.6vw, 4.2rem) }
+.lines h2:first-child { opacity: 0 }
+.tally { align-self: center; display: flex; gap: 12px; margin-top: 20px; font-weight: 700 }
+.tally span { background: var(--paper); padding: 9px 18px; border-radius: 14px; font-variant-numeric: tabular-nums } .tally span:last-child { background: var(--gold); color: #1D1606 }
+.heap { position: relative; flex: 1; width: min(900px, 100% - 32px); margin: 20px auto 0; min-height: 300px }
+.bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 3vw, 40px); align-items: end }
+.bars > div { text-align: center; font-weight: 700; line-height: 1.25; height: 100%; display: flex; flex-direction: column; justify-content: end }
+.bars b { font-size: clamp(1.15rem, 3vw, 1.9rem); font-weight: 800; font-variant-numeric: tabular-nums }
+.bars i { display: block; height: calc((100% - 96px) * var(--h)); margin-block: 8px; border-radius: 18px 18px 6px 6px; background: var(--c); transform-origin: bottom }
+.bars small { font-size: clamp(.92rem, 2.4vw, 1.1rem) }
+.note { position: absolute; left: 0; top: 0; padding: 9px 15px; border-radius: 12px; background: var(--paper); font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgb(29 22 6 / .16); border-left: 7px solid var(--c); will-change: transform; font-size: clamp(.95rem, 2.5vw, 1.15rem) }
+.note b { font-weight: 800; margin-left: 10px }
+
+/* Two ribbons of small payments, pulled by the scroll. */
+.ribbons { overflow: clip; padding-block: 46px; margin-block: 10px; font-weight: 800; font-size: clamp(1.2rem, 3vw, 2rem); line-height: 1; white-space: nowrap }
+.ribbon { width: 108vw; margin-left: -4vw; padding: 15px 0; rotate: -2.4deg; background: var(--gold); color: #1D1606 } .ribbon div { width: max-content }
+.ribbon + .ribbon { rotate: 2deg; margin-top: -14px; background: #1D1606; color: var(--gold) }
+@media (prefers-color-scheme: dark) { .ribbon + .ribbon { background: #2B2312 } }
+.ribbons span { margin-inline: .7em }
+
+/* Payments that add up to one balance. */
+.sum { position: relative; margin-inline: auto }
+.bit { position: absolute; z-index: 2; padding: 10px 16px; border-radius: 14px; background: var(--paper); font-weight: 700; white-space: nowrap; box-shadow: 0 8px 22px rgb(29 22 6 / .2); opacity: 0 } .bit b { margin-left: 8px; font-weight: 800; color: var(--get) } .bit.minus b { color: var(--owe) }
+
 /* Split a bill. */
 .demo { width: min(400px, 100%) }
 .bill { position: relative; z-index: 2; background: var(--gold); color: #1D1606; padding: 22px 24px 30px; border-radius: 22px 22px 0 0; text-align: center; --z: 12px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z)) no-repeat }
 .bill b { display: block; font-size: 3rem; line-height: 1.1; font-weight: 800 }
-.count { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; font-weight: 700 }
+.count { position: relative; display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; font-weight: 700 }
 .count button { width: 48px; height: 48px; border-radius: 16px; background: #1D1606; color: var(--gold); font-size: 1.6rem; line-height: 1; font-weight: 700; transition: transform .2s var(--spring) }
 .count button:active { transform: scale(.86) } .count button:disabled { opacity: .35; cursor: default }
 .count output { min-width: 6.2em }
@@ -94,6 +126,9 @@ li p { color: var(--soft); margin-top: 3px; font-size: 1.08rem }
 .eye svg { width: 28px; height: 28px; fill: none; stroke: #1D1606; stroke-width: 2; stroke-linecap: round }
 .eye .open { transform-origin: 12px 12px; transition: transform .3s } .eye .shut { opacity: 0; transition: opacity .15s .12s }
 .eye[aria-pressed=true] .open { transform: scaleY(0) } .eye[aria-pressed=true] .shut { opacity: 1 }
+.peek { position: relative } .peek .pal { position: absolute; z-index: 0; width: 120px; right: 34px; bottom: calc(100% - 46px) } .ledger { position: relative; z-index: 1 }
+.pal { padding: 0 } .pal svg { width: 100%; overflow: visible }
+.pal.shy .lid { animation: none; transform: scaleY(.1) } .lid { transition: transform .2s }
 .ledger { background: #2B2312; border-radius: 24px; padding: 10px 24px }
 .ledger div { display: flex; justify-content: space-between; padding-block: 15px; font-size: 1.2rem }
 .ledger div + div { border-top: 2px dashed #4A3D20 }
@@ -112,21 +147,32 @@ details::details-content { block-size: 0; overflow: clip; transition: block-size
 details[open]::details-content { block-size: auto }
 details p { padding: 0 22px 20px; color: var(--soft) }
 .ask h2 { margin-bottom: 24px }
-footer { color: var(--soft); padding-bottom: 40px; font-size: 1rem }
-footer a { display: table; color: var(--text); font-weight: 700; padding-block: 12px; text-underline-offset: 3px }
+footer { position: relative; margin-top: 190px; padding-block: 64px 26px; text-align: center; background: var(--cover); color: var(--on-cover); border-radius: 36px 36px 0 0; font-size: 1rem }
+footer .pal { position: absolute; z-index: 1; left: 50%; top: -142px; width: 158px; margin-left: -79px }
+.word { font-size: clamp(3.4rem, 17.5vw, 15rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; overflow: clip; padding-bottom: .12em } .word span { display: inline-block }
+footer a { display: inline-block; color: inherit; font-weight: 700; padding: 12px; text-underline-offset: 3px }
+footer p { opacity: .8 }
 
 /* Movement only where it is wanted. Without it, or without scripts, everything is simply there. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .up { opacity: 0; transform: translateY(34px) }
-  .js .up.seen { opacity: 1; transform: none; transition: opacity .5s calc(var(--n, 0) * 90ms), transform .7s calc(var(--n, 0) * 90ms) var(--spring) }
+  .js .up:not(.word) { opacity: 0; transform: translateY(34px) }
+  .js .up.seen:not(.word) { opacity: 1; transform: none; transition: opacity .5s calc(var(--n, 0) * 90ms), transform .7s calc(var(--n, 0) * 90ms) var(--spring) }
   .js li svg { stroke-dashoffset: 24 } .js li.seen svg { stroke-dashoffset: 0; transition: stroke-dashoffset .4s calc(var(--n, 0) * 90ms + .3s) }
   .js .facts div { border-image: none }
   .js h1 span { display: inline-block; animation: rise .7s calc(var(--n) * 70ms) var(--spring) both }
   @keyframes rise { from { opacity: 0; transform: translateY(.6em) rotate(4deg) } }
   .stitch { animation: sew 1.4s .3s ease-out both }
   @keyframes sew { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+  .js .word span { transform: translateY(110%) rotate(12deg) } .js .word.seen span { transform: none; transition: transform .9s calc(var(--n) * 60ms) var(--spring) }
+  .bob { animation: bob 3.2s ease-in-out infinite alternate } @keyframes bob { from { transform: translateY(5px) rotate(-1.4deg) } to { transform: translateY(-9px) rotate(1.4deg) } }
+  .js .month { height: 420vh } .js .scene { position: sticky; top: 0; height: 100vh; height: 100svh }
   @supports (animation-timeline: view()) {
-    .part > .phone { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 55% }
+    .ribbons { view-timeline: --ribbons } .ribbon div { animation: pull linear both; animation-timeline: --ribbons } .ribbon + .ribbon div { animation-name: pull-back }
+    @keyframes pull { from { transform: translateX(-2%) } to { transform: translateX(-34%) } } @keyframes pull-back { from { transform: translateX(-34%) } to { transform: translateX(-2%) } }
+    .safe { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 60% } @keyframes grow { from { transform: scale(.84); border-radius: 90px } }
+    .bit { animation: gather linear both; animation-timeline: view(); animation-range: cover 22% cover 62% }
+    @keyframes gather { 0% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.1) } 25%, 70% { opacity: 1 } 100% { opacity: 0; transform: none } }
+    .part > .phone, .sum > .phone { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 55% }
     .part.turned > .phone { animation-name: tilt-left }
     @keyframes tilt { from { transform: translateY(90px) rotate(13deg) scale(.88) } }
     @keyframes tilt-left { from { transform: translateY(90px) rotate(-13deg) scale(.88) } }
@@ -137,7 +183,7 @@ footer a { display: table; color: var(--text); font-weight: 700; padding-block: 
 @media (max-width: 760px) {
   .hero, .part, .safe .top { grid-template-columns: 1fr }
   .hero { padding-top: 8px } .hero p { max-width: none }
-  .stage { height: 430px } .stage::before { width: 340px } .book { width: 230px; margin-left: -115px }
+  .peek { margin-top: 84px } .doodle { width: 44px } .stage { height: 430px } .stage::before { width: 340px } .book { width: 230px; margin-left: -115px }
   .part.turned > :last-child { order: 0 }
   .facts { grid-template-columns: 1fr 1fr; gap: 28px 22px }
 }
@@ -157,15 +203,19 @@ footer a { display: table; color: var(--text); font-weight: 700; padding-block: 
         <p class="when">Free for Android. A beta is coming to Google Play.</p>
       </div>
       <div class="stage">
+        <svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" data-deep="26" data-turn="-12" style="left:0;top:96px"><path d="M5,10h12v5a5,5 0,0 1,-5 5h-2a5,5 0,0 1,-5 -5zM17,11.5h1.3a2.5,2.5 0,0 1,0 5H16.8M9,3.7v3M13,3.7v3"/></svg>
+        <svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" data-deep="-22" data-turn="10" style="right:0;top:76px"><path d="M5,9h14l-1,11.5H6zM8.5,9V7.5a3.5,3.5 0,0 1,7 0V9"/></svg>
+        <svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" data-deep="-34" data-turn="14" style="left:-14px;bottom:64px"><path d="M3.5,6.5h17v3.3a2.2,2.2 0,0 0,0 4.4v3.3h-17v-3.3a2.2,2.2 0,0 0,0 -4.4z"/></svg>
+        <svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" data-deep="30" data-turn="-8" style="right:-10px;bottom:84px"><path d="M6,3.5h12v17l-3,-2l-3,2l-3,-2l-3,2zM9,12h6M9,15h3M9,8h6"/></svg>
         <div class="total">Left in January<b id="left">₹43,610</b></div>
-        <button class="book" aria-label="Add another expense to the book"><svg viewBox="0 0 200 222" aria-hidden="true">
+        <button class="book" aria-label="Add another expense to the book"><div class="tilt"><div class="bob"><svg viewBox="0 0 200 222" aria-hidden="true">
           <path d="M124 172v42l13-11 13 11v-42z" fill="#fff" stroke="#1D1606" stroke-width="9" stroke-linejoin="round"/>
           <path d="M150 12h18a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18z" fill="#FFF8E6" stroke="#1D1606" stroke-width="10"/>
           <path d="M34 12h124v162H34a24 24 0 0 1-24-24V36a24 24 0 0 1 24-24z" fill="#FFB81C" stroke="#1D1606" stroke-width="10"/>
           <path d="M37 34v118" stroke="#1D1606" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 19"/>
           <g class="look"><g class="lid"><ellipse cx="76" cy="82" rx="10" ry="13" fill="#1D1606"/><ellipse cx="124" cy="82" rx="10" ry="13" fill="#1D1606"/></g></g>
           <path class="mouth" d="M78 112q22 24 44 0" fill="#1D1606" fill-opacity="0" stroke="#1D1606" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg></button>
+        </svg></div></div></button>
         <div class="hint" aria-hidden="true">Tap the book to add one</div>
       </div>
     </div>
@@ -174,7 +224,15 @@ footer a { display: table; color: var(--text); font-weight: 700; padding-block: 
 </header>
 
 <main>
-<section id="what">
+<section class="month" id="what">
+  <div class="scene">
+    <div class="lines"><h2 aria-hidden="true">A month is a heap of little payments</h2><h2>Pennypage sorts it out</h2></div>
+    <div class="tally" aria-hidden="true"><span id="day">31 January</span><span id="spent">₹6,300 spent</span></div>
+    <div class="heap"><div class="bars"><div style="--h:1.0000;--c:#4B9B1F"><b>₹2,300</b><i></i><small>Groceries</small></div><div style="--h:0.5870;--c:#E0286B"><b>₹1,350</b><i></i><small>Food</small></div><div style="--h:0.2609;--c:#7B50E0"><b>₹600</b><i></i><small>Travel</small></div><div style="--h:0.8913;--c:#5B6BE8"><b>₹2,050</b><i></i><small>Fun</small></div></div></div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <div class="part">
       <div>
@@ -189,6 +247,9 @@ footer a { display: table; color: var(--text); font-weight: 700; padding-block: 
       <div class="phone"><img src="2-spending.webp" width="720" height="1280" alt="Spending for the month, by category."></div>
     </div>
 
+  </div>
+  <div class="ribbons" aria-hidden="true"><div class="ribbon"><div><span>Chai ₹20</span>✳<span>Auto ₹120</span>✳<span>Rent ₹12,000</span>✳<span>Samosas ₹60</span>✳<span>Metro ₹40</span>✳<span>Movie night ₹450</span>✳<span>Vegetables ₹640</span>✳<span>Chai ₹20</span>✳<span>Auto ₹120</span>✳<span>Rent ₹12,000</span>✳<span>Samosas ₹60</span>✳<span>Metro ₹40</span>✳<span>Movie night ₹450</span>✳<span>Vegetables ₹640</span>✳<span>Chai ₹20</span>✳<span>Auto ₹120</span>✳<span>Rent ₹12,000</span>✳<span>Samosas ₹60</span>✳<span>Metro ₹40</span>✳<span>Movie night ₹450</span>✳<span>Vegetables ₹640</span>✳<span>Chai ₹20</span>✳<span>Auto ₹120</span>✳<span>Rent ₹12,000</span>✳<span>Samosas ₹60</span>✳<span>Metro ₹40</span>✳<span>Movie night ₹450</span>✳<span>Vegetables ₹640</span>✳</div></div><div class="ribbon"><div><span>Dinner ₹1,500</span>✳<span>You paid</span>✳<span>Asha owes ₹500</span>✳<span>Vikram owes ₹500</span>✳<span>Settled</span>✳<span>Goa trip</span>✳<span>Airport cab ₹1,200</span>✳<span>Dinner ₹1,500</span>✳<span>You paid</span>✳<span>Asha owes ₹500</span>✳<span>Vikram owes ₹500</span>✳<span>Settled</span>✳<span>Goa trip</span>✳<span>Airport cab ₹1,200</span>✳<span>Dinner ₹1,500</span>✳<span>You paid</span>✳<span>Asha owes ₹500</span>✳<span>Vikram owes ₹500</span>✳<span>Settled</span>✳<span>Goa trip</span>✳<span>Airport cab ₹1,200</span>✳<span>Dinner ₹1,500</span>✳<span>You paid</span>✳<span>Asha owes ₹500</span>✳<span>Vikram owes ₹500</span>✳<span>Settled</span>✳<span>Goa trip</span>✳<span>Airport cab ₹1,200</span>✳</div></div></div>
+  <div class="wrap">
     <div class="part turned">
       <div>
         <h2 class="up">Split without the sums</h2>
@@ -215,7 +276,7 @@ footer a { display: table; color: var(--text); font-weight: 700; padding-block: 
           <li class="up" style="--n:2"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 5"/></svg><h3>Pay in your own UPI app</h3><p>Pennypage copies the UPI ID. It never makes the payment.</p></li>
         </ul>
       </div>
-      <div class="phone"><img src="4-people.webp" width="720" height="1280" alt="A list of people with what each one owes or is owed."></div>
+      <div class="sum"><div class="phone"><img src="4-people.webp" width="720" height="1280" alt="A list of people with what each one owes or is owed."></div><div class="bit" aria-hidden="true" style="left:38%;top:16%;--x:-170px;--y:-90px;--r:-12deg">Dinner<b>+₹1,000</b></div><div class="bit minus" aria-hidden="true" style="left:38%;top:17%;--x:110px;--y:40px;--r:10deg">Airport cab<b>−₹400</b></div><div class="bit" aria-hidden="true" style="left:38%;top:16%;--x:-150px;--y:190px;--r:8deg">Cash<b>+₹500</b></div></div>
     </div>
   </div>
 </section>
@@ -228,9 +289,16 @@ footer a { display: table; color: var(--text); font-weight: 700; padding-block: 
         <p class="up">Privacy mode hides your income and balances with one tap, for when someone is beside you.</p>
         <button class="eye" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="open"><path d="M3 12C5.3 7.7 8.5 5.8 12 5.8S18.7 7.7 21 12c-2.3 4.300-5.500 6.200-9 6.200S5.300 16.300 3 12z"/><circle cx="12" cy="12" r="2.900" fill="#1D1606"/></g><path class="shut" d="M3 9.500C5.300 13.300 8.500 15 12 15s6.700-1.700 9-5.500M12 15v3.300M6.800 13.500l-1.700 2.700M17.200 13.500l1.700 2.700"/></svg><span>Hide amounts</span></button>
       </div>
-      <div class="ledger" id="ledger">
+      <div class="peek"><button class="pal" aria-label="Pennypage’s mascot"><svg viewBox="0 0 200 222" aria-hidden="true">
+          <path d="M124 172v42l13-11 13 11v-42z" fill="#fff" stroke="#1D1606" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M150 12h18a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18z" fill="#FFF8E6" stroke="#1D1606" stroke-width="10"/>
+          <path d="M34 12h124v162H34a24 24 0 0 1-24-24V36a24 24 0 0 1 24-24z" fill="#FFB81C" stroke="#1D1606" stroke-width="10"/>
+          <path d="M37 34v118" stroke="#1D1606" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 19"/>
+          <g class="look"><g class="lid"><ellipse cx="76" cy="82" rx="10" ry="13" fill="#1D1606"/><ellipse cx="124" cy="82" rx="10" ry="13" fill="#1D1606"/></g></g>
+          <path class="mouth" d="M78 112q22 24 44 0" fill="#1D1606" fill-opacity="0" stroke="#1D1606" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></button><div class="ledger" id="ledger">
         <div>Salary <b>+₹45,000</b></div><div>Left in January <b>₹43,610</b></div><div>Asha owes you <b>₹1,100</b></div><div>You owe Meera <b>₹450</b></div>
-      </div>
+      </div></div>
     </div>
     <div class="facts">
       <div class="up" style="--n:0"><h3>No internet</h3><p>The beta has no permission to use it, so it can’t send your records anywhere.</p></div>
@@ -244,15 +312,27 @@ footer a { display: table; color: var(--text); font-weight: 700; padding-block: 
 <section>
   <div class="wrap ask">
     <h2>Good to know</h2>
-    <details><summary>When can I get it?</summary><p>A beta is being prepared for Google Play. The link will be here when it’s open to everyone.</p></details>
-    <details><summary>Which phones does it work on?</summary><p>Android 8 and newer. There is no iPhone app yet.</p></details>
-    <details><summary>What if I lose my phone?</summary><p>Your records are only on your phone, so save a backup somewhere else. You can restore it on a new phone with your passphrase. Nobody can recover a forgotten passphrase.</p></details>
-    <details><summary>Does it move money?</summary><p>No. It keeps a record. You pay in your own UPI app, and it never asks for a PIN, card number or bank login.</p></details>
+    <details class="up"><summary>When can I get it?</summary><p>A beta is being prepared for Google Play. The link will be here when it’s open to everyone.</p></details>
+    <details class="up"><summary>Which phones does it work on?</summary><p>Android 8 and newer. There is no iPhone app yet.</p></details>
+    <details class="up"><summary>What if I lose my phone?</summary><p>Your records are only on your phone, so save a backup somewhere else. You can restore it on a new phone with your passphrase. Nobody can recover a forgotten passphrase.</p></details>
+    <details class="up"><summary>Does it move money?</summary><p>No. It keeps a record. You pay in your own UPI app, and it never asks for a PIN, card number or bank login.</p></details>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><a href="privacy.html">Privacy policy</a>Names and amounts in the pictures are made up.</div></footer>
+<footer>
+  <button class="pal" aria-label="Pennypage’s mascot"><svg viewBox="0 0 200 222" aria-hidden="true">
+          <path d="M124 172v42l13-11 13 11v-42z" fill="#fff" stroke="#1D1606" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M150 12h18a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18z" fill="#FFF8E6" stroke="#1D1606" stroke-width="10"/>
+          <path d="M34 12h124v162H34a24 24 0 0 1-24-24V36a24 24 0 0 1 24-24z" fill="#FFB81C" stroke="#1D1606" stroke-width="10"/>
+          <path d="M37 34v118" stroke="#1D1606" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 19"/>
+          <g class="look"><g class="lid"><ellipse cx="76" cy="82" rx="10" ry="13" fill="#1D1606"/><ellipse cx="124" cy="82" rx="10" ry="13" fill="#1D1606"/></g></g>
+          <path class="mouth" d="M78 112q22 24 44 0" fill="#1D1606" fill-opacity="0" stroke="#1D1606" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></button>
+  <div class="word up" aria-hidden="true"><span style="--n:0">P</span><span style="--n:1">e</span><span style="--n:2">n</span><span style="--n:3">n</span><span style="--n:4">y</span><span style="--n:5">p</span><span style="--n:6">a</span><span style="--n:7">g</span><span style="--n:8">e</span></div>
+  <a href="privacy.html">Privacy policy</a>
+  <p>Names and amounts on this page are made up.</p>
+</footer>
 <script>
 const still = matchMedia("(prefers-reduced-motion: reduce)")
 const $ = (q) => document.querySelector(q)
@@ -292,23 +372,86 @@ async function feed([name, amount], side) {
     { transform: at(0, 10, 0, 0.12), opacity: 1 },
   ], { duration: 1050, fill: "forwards" }).finished
   slip.remove(); mouth.setAttribute("d", SMILE); mouth.setAttribute("fill-opacity", "0")
-  count(total + amount)
+  count(total + amount); coins(stage, amount > 1000 ? 16 : 5)
   book.animate([{ transform: "none" }, { transform: "scale(1.1,.9)" }, { transform: "scale(.95,1.06)" }, { transform: "none" }], { duration: 420, easing: "ease-out" })
 }
+function coins(where, n = 9) {
+  if (still.matches) return
+  for (let i = 0; i < n; i++) {
+    const coin = Object.assign(document.createElement("span"), { className: "coin", textContent: "₹", ariaHidden: "true" }); where.append(coin)
+    const way = -Math.PI * (0.12 + 0.76 * (i + Math.random() * 0.6) / n), far = 110 + Math.random() * 90, x = Math.cos(way) * far, y = Math.sin(way) * far
+    coin.animate([{ transform: "scale(.3)", opacity: 1 }, { transform: `translate(${x}px, ${y}px) rotateY(540deg)`, opacity: 1, offset: 0.45, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: `translate(${x * 1.35}px, ${y + 260}px) rotateY(1080deg)`, opacity: 0 }], { duration: 1000 + Math.random() * 350, easing: "cubic-bezier(.1,.7,.4,1)" }).finished.then(() => coin.remove())
+  }
+}
+const jump = (e) => still.matches || e.animate([{ transform: "none" }, { transform: "scale(1.14,.8)", offset: 0.15 }, { transform: "translateY(-64px) scale(.92,1.1) rotate(-9deg)", offset: 0.45 }, { transform: "translateY(0) scale(1.1,.86)", offset: 0.78 }, { transform: "none" }], { duration: 620, easing: "ease-out" })
+document.querySelectorAll(".pal").forEach((pal) => pal.addEventListener("click", () => { jump(pal.firstElementChild); coins(pal) }))
 let busy = Promise.resolve(), waiting = 0
 const queue = (one, side) => { waiting++; busy = busy.then(() => feed(one, side)).finally(() => waiting--); return busy }
 if (!still.matches) {
   total = shown = 0; left.textContent = rupees(0)
   whenSeen(stage, () => { month.forEach((one, i) => queue(one, i % 2 ? -1 : 1)); busy.then(() => $(".hint").classList.add("on")) })
 } else $(".hint").classList.add("on")
-book.addEventListener("click", () => { if ($(".hint").classList.contains("on") && waiting < 4) queue(extra[given % extra.length], given++ % 2 ? 1 : -1) })
+book.addEventListener("click", () => { jump($(".bob svg")); if ($(".hint").classList.contains("on") && waiting < 4) queue(extra[given % extra.length], given++ % 2 ? 1 : -1) })
 
-// Its eyes follow the pointer.
+// Every mascot looks at the pointer, and the first one turns towards it, with the drawings around it further back.
+const looks = [...document.querySelectorAll(".look")], doodles = [...document.querySelectorAll(".doodle")]
 addEventListener("pointermove", (e) => {
   if (still.matches || e.pointerType === "touch") return
-  const box = book.getBoundingClientRect(), x = e.clientX - box.x - box.width / 2, y = e.clientY - box.y - box.height * 0.4, far = Math.hypot(x, y) || 1, go = Math.min(8, far / 30)
-  $(".look").style.transform = `translate(${x / far * go}px, ${y / far * go}px)`
+  for (const look of looks) {
+    const box = look.ownerSVGElement.getBoundingClientRect(); if (box.bottom < -50 || box.top > innerHeight + 50) continue
+    const x = e.clientX - box.x - box.width / 2, y = e.clientY - box.y - box.height * 0.4, far = Math.hypot(x, y) || 1, go = Math.min(8, far / 30)
+    look.style.transform = `translate(${x / far * go}px, ${y / far * go}px)`
+  }
+  const h = e.clientX / innerWidth - 0.5, v = e.clientY / innerHeight - 0.5
+  $(".tilt").style.transform = `rotateY(${h * 34}deg) rotateX(${-v * 24}deg)`
+  doodles.forEach((d) => { d.style.transform = `translate(${h * d.dataset.deep}px, ${v * d.dataset.deep}px) rotate(${d.dataset.turn}deg)` })
 }, { passive: true })
+doodles.forEach((d) => { d.style.transform = `rotate(${d.dataset.turn}deg)` })
+
+// The month. Everything here follows from how far the scene has been scrolled, so it runs backwards too.
+if (!still.matches) {
+  const scene = $(".month"), heap = $(".heap"), lines = document.querySelectorAll(".lines h2"), cols = [...document.querySelectorAll(".bars > div")]
+  const paid = [["Vegetables", 640, 0], ["Milk", 320, 0], ["Rice", 900, 0], ["Fruit", 260, 0], ["Snacks", 180, 0], ["Lunch", 180, 1], ["Chai", 40, 1], ["Dinner", 850, 1], ["Coffee", 160, 1], ["Dosa", 120, 1], ["Auto", 120, 2], ["Metro", 80, 2], ["Bus", 50, 2], ["Cab", 350, 2], ["Movie", 450, 3], ["Concert", 1200, 3], ["Bowling", 400, 3]]
+  const n = paid.length, clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - (1 - x) ** 3, both = (x) => x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2
+  // Mixed up, but the same way each time.
+  const order = paid.map((p, i) => [p, (i * 7) % n]).sort((a, b) => a[1] - b[1]).map(([p]) => p)
+  const most = cols.map((_, c) => paid.filter((p) => p[2] === c).reduce((t, p) => t + p[1], 0))
+  const notes = order.map(([name, amount, c], i) => {
+    const e = document.createElement("div"); e.className = "note"; e.ariaHidden = "true"; e.style.setProperty("--c", cols[c].style.getPropertyValue("--c"))
+    e.append(name, Object.assign(document.createElement("b"), { textContent: rupees(amount) })); heap.append(e)
+    return { e, amount, c, u: (i * 0.7549 + 0.4) % 1, v: (i * 0.5698 + 0.2) % 1, turn: ((i * 47) % 50) - 25 }
+  })
+  let W, H, now = -1, asked = 0
+  const measure = () => { W = heap.clientWidth; H = heap.clientHeight; notes.forEach((o) => { o.w = o.e.offsetWidth; o.h = o.e.offsetHeight }); now = -1; ask() }
+  function draw(p) {
+    const got = cols.map(() => 0); let spent = 0
+    notes.forEach((o, i) => {
+      const fall = clamp((p - i / n * 0.4) / 0.09), sort = clamp((p - 0.5 - i / n * 0.28) / 0.13), f = ease(fall), s = both(sort)
+      const x = o.u * (W - o.w), y = (0.06 + o.v * 0.84) * (H - o.h), col = cols[o.c], toX = (o.c + 0.5) * W / 4 - o.w / 2, toY = H - 60 - o.h
+      const px = x + (toX - x) * s, py = (y - (1 - f) * (H + 260)) + (toY - y) * s - Math.sin(s * Math.PI) * 60
+      o.e.style.transform = `translate(${px}px, ${py}px) rotate(${(o.turn + (1 - f) * 160) * (1 - s)}deg) scale(${1 - 0.55 * s})`
+      o.e.style.opacity = fall === 0 ? 0 : 1 - clamp((sort - 0.75) / 0.25)
+      spent += o.amount * f; got[o.c] += o.amount * clamp((sort - 0.6) / 0.4)
+    })
+    cols.forEach((col, c) => {
+      const part = got[c] / most[c]; col.children[1].style.transform = `scaleY(${part})`; col.children[0].textContent = rupees(got[c])
+      col.children[0].style.opacity = part > 0 ? 1 : 0; col.children[0].style.transform = `translateY(${(1 - part) * col.children[1].offsetHeight}px)`
+      col.children[2].style.opacity = clamp((p - 0.46) / 0.06)
+    })
+    const turn = clamp((p - 0.46) / 0.08)
+    lines[0].style.opacity = 1 - clamp(turn * 2); lines[0].style.transform = `translateY(${-50 * turn}px) scale(${1 - 0.08 * turn})`
+    lines[1].style.opacity = clamp(turn * 2 - 1); lines[1].style.transform = `translateY(${50 * (1 - turn)}px)`
+    $("#day").textContent = Math.max(1, Math.round(clamp(p / 0.48) * 31)) + " January"; $("#spent").textContent = rupees(spent) + " spent"
+  }
+  function step() {
+    asked = 0
+    const box = scene.getBoundingClientRect(), want = clamp(-box.top / (box.height - innerHeight) * 1.12 + 0.03)
+    if (now < 0 || Math.abs(want - now) < 0.0006) now = want; else now += (want - now) * 0.16
+    draw(now); if (now !== want) ask()
+  }
+  function ask() { if (!asked) asked = requestAnimationFrame(step) }
+  addEventListener("scroll", ask, { passive: true }); new ResizeObserver(measure).observe(heap); document.fonts.ready.then(measure)
+}
 
 // One bill, torn into as many parts as there are people.
 const names = [["You", "#1D1606"], ["Asha", "#00798C"], ["Vikram", "#486370"], ["Meera", "#A8328E"], ["Rohan", "#3E6AE1"], ["Zoya", "#B5480B"]]
@@ -329,13 +472,14 @@ function split(n, moves) {
     else sum.animate([{ transform: "scale(1.35)" }, { transform: "none" }], { duration: 380, easing: spring })
   })
 }
-split(3); $("#fewer").onclick = () => split(people - 1, true); $("#more").onclick = () => split(people + 1, true)
+const more = () => { const rip = !still.matches; split(people + 1, true); if (rip) { $(".bill").animate([{ transform: "none" }, { transform: "rotate(-2.5deg) translateY(-6px)" }, { transform: "rotate(2deg)" }, { transform: "none" }], { duration: 340 }); coins($(".bill").parentElement.firstElementChild.querySelector(".count"), 5) } }
+split(3); $("#fewer").onclick = () => split(people - 1, true); $("#more").onclick = more
 if (!still.matches) { shares.style.visibility = "hidden"; whenSeen($(".bill"), () => { shares.style.visibility = ""; people = 0; split(3, true) }) }
 
 // The eye hides and shows the amounts, as it does in the app.
 const eye = $(".eye"), sums = [...document.querySelectorAll("#ledger b")].map((e) => [e, e.textContent]); let touched = false
 function hide(on) {
-  eye.setAttribute("aria-pressed", on); eye.lastElementChild.textContent = on ? "Show amounts" : "Hide amounts"
+  eye.setAttribute("aria-pressed", on); eye.lastElementChild.textContent = on ? "Show amounts" : "Hide amounts"; $(".peek .pal").classList.toggle("shy", on)
   sums.forEach(([e, text], i) => {
     const set = () => { e.textContent = on ? text.replace(/[\d,]+/, "•••") : text }
     if (still.matches) return set()
