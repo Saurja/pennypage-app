@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Join a group on Pennypage</title>
+<link rel="icon" href="../icon.png">
+<style>
+@font-face { font-family: Anek; src: url(../anek.woff2) format("woff2"); font-weight: 100 800; }
+:root { color-scheme: light dark; --paper: #fbf7ee; --ink: #23201a; --soft: #6b6456; --brand: #f2b33d; }
+@media (prefers-color-scheme: dark) { :root { --paper: #1b1915; --ink: #f3ecdd; --soft: #b3aa97; } }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 2rem 1.5rem; text-align: center; background: var(--paper); color: var(--ink); font: 1.125rem/1.5 Anek, system-ui, sans-serif; }
+img { width: 5rem; border-radius: 1.25rem; }
+h1 { font-size: 1.75rem; line-height: 1.2; }
+p { max-width: 22rem; color: var(--soft); }
+a.open { display: block; width: min(22rem, 100%); padding: 1rem; border-radius: 1rem; background: var(--brand); color: #23201a; font-weight: 700; text-decoration: none; }
+a.open:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+</style>
+<img src="../icon.png" alt="">
+<h1 id="title">You're invited to a group</h1>
+<p id="about">Your friend wants to share bills with you on Pennypage.</p>
+<a class="open" id="open" hidden>Open Pennypage</a>
+<p id="help" hidden>Nothing happens? Ask your friend for the Pennypage app, install it, then tap the link again.</p>
+<noscript><p>Copy the link from your message. In Pennypage open People, then Join a shared group, and paste it.</p></noscript>
+<script>
+// The invitation is after the # in the address. Browsers never send that part to a website, and this page doesn't either.
+const invitation = location.hash.slice(1), open = document.getElementById("open");
+if (/^pennypage-join:[A-Za-z0-9_-]{100,400}$/.test(invitation)) {
+  open.href = invitation; open.hidden = false; document.getElementById("help").hidden = false;
+} else {
+  document.getElementById("title").textContent = "This link isn't complete";
+  document.getElementById("about").textContent = "Ask your friend to send the invitation again, and tap the whole link.";
+}
+</script>
+</html>
